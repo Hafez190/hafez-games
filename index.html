@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برنامه‌های حافظ</title>
+<style>
+:root{
+--bg:#101623;
+--card:#182338;
+--accent:#4ecca3;
+--text:#eaf0ff;
+--muted:#9fb0c8;
+--border:#2b3b5e;
+}
+body.light{
+--bg:#f2f5fa;
+--card:#ffffff;
+--accent:#1f8a6f;
+--text:#1a2333;
+--muted:#5d6b82;
+--border:#d5dde9;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Tahoma,sans-serif;
+direction:rtl;
+min-height:100vh;
+padding:24px 16px;
+transition:background .3s,color .3s;
+}
+.container{max-width:720px;margin:0 auto}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:24px;
+}
+.logo{font-size:22px;font-weight:bold;color:var(--accent)}
+.theme-btn{
+background:var(--card);
+color:var(--text);
+border:2px solid var(--accent);
+border-radius:10px;
+padding:6px 12px;
+cursor:pointer;
+font-family:inherit;
+font-size:13px;
+font-weight:bold;
+}
+
+.subtitle{
+color:var(--muted);
+font-size:14px;
+text-align:center;
+margin:0 0 24px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+@media (max-width:480px){
+.grid{grid-template-columns:1fr}
+}
+.app-card{
+background:var(--card);
+border-radius:16px;
+padding:20px 16px;
+text-decoration:none;
+color:var(--text);
+display:flex;
+align-items:center;
+gap:14px;
+border-right:4px solid var(--accent);
+transition:transform .2s, box-shadow .2s;
+box-shadow:0 6px 16px rgba(0,0,0,.2);
+}
+.app-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.app-icon{font-size:36px;flex-shrink:0}
+.app-info{flex:1;min-width:0}
+.app-title{font-size:17px;font-weight:bold;margin-bottom:3px}
+.app-desc{font-size:12px;color:var(--muted);line-height:1.7}
+
+.footer{
+text-align:center;
+color:var(--muted);
+font-size:12px;
+margin-top:40px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="topbar">
+<div class="logo">برنامه‌های حافظ</div>
+<button class="theme-btn" onclick="toggleTheme()">🌙 حالت شب</button>
+</div>
+
+<p class="subtitle">همه‌ی برنامه‌های من در یک جا</p>
+
+<div class="grid">
+<a class="app-card" href="xoro/">
+<div class="app-icon">❌⭕</div>
+<div class="app-info">
+<div class="app-title">بازی دوز</div>
+<div class="app-desc">با هوش مصنوعی و تورنمنت</div>
+</div>
+</a>
+
+<a class="app-card" href="training/">
+<div class="app-icon">⚽</div>
+<div class="app-info">
+<div class="app-title">تمرین فوتبال</div>
+<div class="app-desc">برنامه تمرینی هفتگی</div>
+</div>
+</a>
+
+<a class="app-card" href="tasks/">
+<div class="app-icon">📋</div>
+<div class="app-info">
+<div class="app-title">کارهای من</div>
+<div class="app-desc">مدیریت کارهای روزانه</div>
+</div>
+</a>
+
+<a class="app-card" href="vault/">
+<div class="app-icon">🔐</div>
+<div class="app-info">
+<div class="app-title">گاوصندوق رمز</div>
+<div class="app-desc">نگهدارنده امن رمزها</div>
+</div>
+</a>
+
+<a class="app-card" href="profolio/">
+<div class="app-icon">📄</div>
+<div class="app-info">
+<div class="app-title">رزومه شخصی</div>
+<div class="app-desc">درباره من و مهارت‌ها</div>
+</div>
+</a>
+
+<a class="app-card" href="https://github.com/Hafez190" target="_blank">
+<div class="app-icon">💻</div>
+<div class="app-info">
+<div class="app-title">گیت‌هاب من</div>
+<div class="app-desc">سورس‌کد همه‌ی پروژه‌ها</div>
+</div>
+</a>
+</div>
+
+<div class="footer">
+ساخته شده با ❤️ توسط حافظ — ۱۴۰۴
+</div>
+
+</div>
+
+<script>
+function toggleTheme(){
+document.body.classList.toggle("light");
+var isLight = document.body.classList.contains("light");
+localStorage.setItem("hubTheme", isLight ? "light" : "dark");
+document.querySelector(".theme-btn").innerText = isLight ? "☀️ حالت روز" : "🌙 حالت شب";
+}
+window.addEventListener("load", function(){
+if(localStorage.getItem("hubTheme") === "light"){
+document.body.classList.add("light");
+document.querySelector(".theme-btn").innerText = "☀️ حالت روز";
+}
+});
+</script>
+</body>
+</html>
