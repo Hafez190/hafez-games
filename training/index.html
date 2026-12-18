@@ -2,6 +2,7 @@
 <html lang="fa">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>برنامه تمرین فوتبال حافظ</title>
 <style>
 :root {
@@ -12,8 +13,8 @@
 --accent-color: #e94560;
 --green-color: #4ecca3;
 --water-color: #3498db;
+--muted-color: #9fb0c8;
 }
-
 body.light-mode {
 --bg-color: #f0f0f0;
 --text-color: #1a1a2e;
@@ -22,8 +23,8 @@ body.light-mode {
 --accent-color: #c0354b;
 --green-color: #2e8b57;
 --water-color: #2980b9;
+--muted-color: #5d6b82;
 }
-
 body {
 background-color: var(--bg-color);
 color: var(--text-color);
@@ -37,6 +38,7 @@ margin: 0;
 padding: 20px;
 transition: background-color 0.3s, color 0.3s;
 }
+.hidden { display: none !important; }
 
 .top-bar {
 width: 100%;
@@ -45,7 +47,6 @@ display: flex;
 justify-content: space-between;
 margin-bottom: 20px;
 }
-
 .top-btn {
 padding: 10px 15px;
 background-color: var(--card-bg);
@@ -57,6 +58,22 @@ font-family: Tahoma;
 font-weight: bold;
 }
 
+.streak-box {
+width: 100%;
+max-width: 900px;
+background: linear-gradient(135deg, #ff6b35, #e94560);
+color: white;
+border-radius: 15px;
+padding: 18px 22px;
+margin-bottom: 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+}
+.streak-main { font-size: 22px; font-weight: bold; }
+.streak-best { font-size: 14px; opacity: 0.9; }
+
 .tools-container {
 display: flex;
 gap: 15px;
@@ -66,7 +83,6 @@ justify-content: center;
 flex-wrap: wrap;
 margin-bottom: 30px;
 }
-
 .tool-box {
 background-color: var(--card-bg);
 padding: 15px;
@@ -75,23 +91,19 @@ text-align: center;
 flex: 1;
 min-width: 200px;
 box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-transition: background-color 0.3s;
 }
-
 .timer-display {
 font-size: 28px;
 font-weight: bold;
 color: var(--accent-color);
 margin: 10px 0;
 }
-
 .water-display {
 font-size: 28px;
 font-weight: bold;
 color: var(--water-color);
 margin: 10px 0;
 }
-
 .timer-btn {
 padding: 5px 10px;
 margin: 3px;
@@ -103,7 +115,6 @@ background-color: var(--green-color);
 color: white;
 font-size: 13px;
 }
-
 .input-group {
 display: flex;
 justify-content: space-around;
@@ -118,7 +129,6 @@ border-radius: 5px;
 border: 1px solid #ccc;
 font-family: Tahoma;
 }
-
 .bmi-btn {
 background-color: var(--accent-color);
 color: white;
@@ -129,11 +139,8 @@ cursor: pointer;
 font-family: Tahoma;
 font-weight: bold;
 width: 100%;
-transition: 0.2s;
 font-size: 13px;
 }
-.bmi-btn:hover { opacity: 0.8; }
-
 .bmi-result-text {
 margin-top: 10px;
 font-weight: bold;
@@ -141,17 +148,82 @@ font-size: 14px;
 min-height: 20px;
 }
 
-.notes-container {
+.days-container {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 10px;
+margin-top: 20px;
+}
+.day-btn {
+padding: 15px 25px;
+background-color: var(--card-bg);
+color: var(--text-color);
+border: 2px solid var(--green-color);
+border-radius: 10px;
+font-size: 18px;
+cursor: pointer;
+font-family: Tahoma;
+}
+.day-btn.active {
+background-color: var(--green-color);
+color: white;
+box-shadow: 0 0 15px var(--green-color);
+}
+
+.exercise-box {
+background-color: var(--card-bg);
 width: 100%;
-max-width: 900px;
+max-width: 600px;
+margin-top: 30px;
+padding: 20px;
+border-radius: 15px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.exercise-box h2 {
+color: var(--accent-color);
+text-align: center;
+border-bottom: 2px solid var(--accent-color);
+padding-bottom: 10px;
+}
+.exercise-item {
+background-color: var(--item-bg);
+padding: 15px;
+margin-bottom: 10px;
+border-radius: 8px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.done-btn {
+background-color: var(--accent-color);
+color: white;
+border: none;
+padding: 8px 15px;
+border-radius: 5px;
+cursor: pointer;
+font-family: Tahoma;
+}
+.exercise-item.done {
+opacity: 0.5;
+text-decoration: line-through;
+background-color: var(--bg-color);
+}
+
+.day-note-box {
+width: 100%;
+max-width: 600px;
 background-color: var(--card-bg);
 padding: 20px;
 border-radius: 15px;
-margin-bottom: 30px;
+margin-top: 20px;
 box-shadow: 0 5px 15px rgba(0,0,0,0.3);
 }
-.notes-container h3 { margin-top: 0; text-align: center; color: var(--accent-color); }
-
+.day-note-box h3 {
+margin-top: 0;
+text-align: center;
+color: var(--accent-color);
+}
 textarea {
 width: 100%;
 height: 100px;
@@ -165,79 +237,8 @@ resize: vertical;
 box-sizing: border-box;
 }
 
-.days-container {
-display: flex;
-flex-wrap: wrap;
-justify-content: center;
-gap: 10px;
-margin-top: 20px;
-}
-
-.day-btn {
-padding: 15px 25px;
-background-color: var(--card-bg);
-color: var(--text-color);
-border: 2px solid var(--green-color);
-border-radius: 10px;
-font-size: 18px;
-cursor: pointer;
-font-family: Tahoma;
-transition: all 0.3s ease;
-}
-
-.day-btn.active {
-background-color: var(--green-color);
-color: white;
-box-shadow: 0 0 15px var(--green-color);
-}
-
-.exercise-box {
-background-color: var(--card-bg);
-width: 90%;
-max-width: 600px;
-margin-top: 30px;
-padding: 20px;
-border-radius: 15px;
-box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-display: none;
-}
-
-.exercise-box h2 {
-color: var(--accent-color);
-text-align: center;
-border-bottom: 2px solid var(--accent-color);
-padding-bottom: 10px;
-}
-
-.exercise-item {
-background-color: var(--item-bg);
-padding: 15px;
-margin-bottom: 10px;
-border-radius: 8px;
-display: flex;
-justify-content: space-between;
-align-items: center;
-transition: all 0.3s ease;
-}
-
-.done-btn {
-background-color: var(--accent-color);
-color: white;
-border: none;
-padding: 8px 15px;
-border-radius: 5px;
-cursor: pointer;
-font-family: Tahoma;
-}
-
-.exercise-item.done {
-opacity: 0.5;
-text-decoration: line-through;
-background-color: var(--bg-color);
-}
-
 .progress-container {
-width: 90%;
+width: 100%;
 max-width: 800px;
 background-color: var(--item-bg);
 border-radius: 20px;
@@ -245,9 +246,7 @@ margin-top: 40px;
 position: relative;
 height: 30px;
 overflow: hidden;
-box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
 }
-
 .progress-bar {
 height: 100%;
 width: 0%;
@@ -255,13 +254,10 @@ background-color: #ff4b2b;
 transition: width 0.5s ease-in-out, background-color 0.5s ease;
 border-radius: 20px;
 }
-
 .progress-text {
 position: absolute;
-top: 0;
-left: 0;
-width: 100%;
-height: 100%;
+top: 0; left: 0;
+width: 100%; height: 100%;
 display: flex;
 justify-content: center;
 align-items: center;
@@ -269,6 +265,35 @@ font-weight: bold;
 color: white;
 text-shadow: 1px 1px 2px black;
 z-index: 10;
+}
+
+.history-box {
+width: 100%;
+max-width: 800px;
+background-color: var(--card-bg);
+padding: 20px;
+border-radius: 15px;
+margin-top: 30px;
+box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.history-box h3 {
+margin-top: 0;
+text-align: center;
+color: var(--accent-color);
+}
+.history-item {
+background-color: var(--item-bg);
+padding: 10px 14px;
+border-radius: 8px;
+margin-bottom: 6px;
+font-size: 14px;
+border-right: 3px solid var(--green-color);
+}
+.history-empty {
+text-align: center;
+color: var(--muted-color);
+padding: 15px;
+font-size: 14px;
 }
 
 @media (max-width: 768px) {
@@ -284,6 +309,11 @@ z-index: 10;
 <div class="top-bar">
 <button class="top-btn" onclick="toggleTheme()">تغییر تم (Theme) ☀️🌙</button>
 <button class="top-btn" onclick="resetAll()" style="border-color: red; color: red;">ریست کل (Reset All) 🗑️</button>
+</div>
+
+<div class="streak-box">
+<div class="streak-main">🔥 <span id="streak-current">0</span> روز پیاپی</div>
+<div class="streak-best">بهترین: <span id="streak-best">0</span> روز</div>
 </div>
 
 <div class="tools-container">
@@ -327,11 +357,6 @@ z-index: 10;
 </div>
 </div>
 
-<div class="notes-container">
-<h3>یادداشت‌های امروز (Daily Notes) 📝</h3>
-<textarea id="notes-input" oninput="saveNotes()" placeholder="امروز چه حسی داشتی؟ رکورد جدیدی زدی؟..."></textarea>
-</div>
-
 <h2>روز تمرینت رو انتخاب کن:</h2>
 <div class="days-container">
 <button class="day-btn" onclick="showExercises('shanbe', this)">شنبه</button>
@@ -343,9 +368,14 @@ z-index: 10;
 <button class="day-btn" onclick="showExercises('jome', this)">جمعه</button>
 </div>
 
-<div class="exercise-box" id="exercise-box">
+<div class="exercise-box hidden" id="exercise-box">
 <h2 id="day-title">تمرین‌های روز</h2>
 <div id="exercise-list"></div>
+</div>
+
+<div class="day-note-box hidden" id="day-note-box">
+<h3 id="day-note-title">📝 یادداشت روز</h3>
+<textarea id="day-note-input" oninput="saveDayNote()" placeholder="امروز چه حسی داشتی؟ رکورد جدیدی زدی؟..."></textarea>
 </div>
 
 <div class="progress-container">
@@ -353,9 +383,13 @@ z-index: 10;
 <div class="progress-text" id="progress-text">0% تکمیل شده (Completed)</div>
 </div>
 
+<div class="history-box">
+<h3>📜 تاریخچه تمرین‌ها</h3>
+<div id="history-list"></div>
+</div>
+
 <script>
-// اسکریپت خالص بدون هیچ وابستگی خارجی
-const trainingData = {
+var trainingData = {
 'shanbe': ['رفتن به باشگاه (Gym) 🏋️‍♂️'],
 'yekshanbe': ['پلانک (Plank) - ۳ ست × ۴۰ ثانیه', 'اسکات (Squat) - ۳ ست × ۴۰ ثانیه', 'لانچ (Lunge) - ۳ ست × ۴۰ ثانیه'],
 'doshanbe': ['رفتن به باشگاه (Gym) 🏋️‍♂️'],
@@ -364,206 +398,371 @@ const trainingData = {
 'panjshanbe': ['جلو بازو با دمبل (Dumbbell Curl) - ۳ ست × ۱۵', 'فیله کمر (Back Extension) - ۳ ست × ۱۵', 'بارفیکس (Pull-up) - ۳ ست × ۱۵'],
 'jome': ['استراحت کامل (Rest) 😴']
 };
-const dayNames = { 'shanbe': 'شنبه', 'yekshanbe': 'یکشنبه', 'doshanbe': 'دوشنبه', 'seshanbe': 'سه‌شنبه', 'chaharshanbe': 'چهارشنبه', 'panjshanbe': 'پنجشنبه', 'jome': 'جمعه' };
+var dayNames = {'shanbe':'شنبه','yekshanbe':'یکشنبه','doshanbe':'دوشنبه','seshanbe':'سه‌شنبه','chaharshanbe':'چهارشنبه','panjshanbe':'پنجشنبه','jome':'جمعه'};
+var currentDay = null;
 
-function toggleTheme() {
+function get(id){ return document.getElementById(id); }
+
+function pad(n){ return n < 10 ? '0'+n : ''+n; }
+function getToday(){
+var d = new Date();
+return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+}
+function offsetDate(dateStr, days){
+var parts = dateStr.split('-');
+var d = new Date(parseInt(parts[0]), parseInt(parts[1])-1, parseInt(parts[2]));
+d.setDate(d.getDate() + days);
+return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+}
+function diffDays(a, b){
+var pa = a.split('-'), pb = b.split('-');
+var da = new Date(parseInt(pa[0]), parseInt(pa[1])-1, parseInt(pa[2])).getTime();
+var db = new Date(parseInt(pb[0]), parseInt(pb[1])-1, parseInt(pb[2])).getTime();
+return Math.round((db - da) / 86400000);
+}
+
+function getHistory(){
+try{
+var raw = localStorage.getItem('trainingHistory');
+if(raw) return JSON.parse(raw);
+}catch(e){}
+return [];
+}
+function saveHistory(h){ localStorage.setItem('trainingHistory', JSON.stringify(h)); }
+function addHistoryEntry(day, index, exerciseText){
+var hist = getHistory();
+var id = day + '-' + index;
+var filtered = [];
+for(var i=0;i<hist.length;i++){
+if(hist[i].id !== id) filtered.push(hist[i]);
+}
+filtered.unshift({
+id: id,
+day: day,
+dayName: dayNames[day],
+exercise: exerciseText,
+date: getToday()
+});
+if(filtered.length > 50) filtered = filtered.slice(0, 50);
+saveHistory(filtered);
+}
+function removeHistoryEntry(day, index){
+var hist = getHistory();
+var id = day + '-' + index;
+var filtered = [];
+for(var i=0;i<hist.length;i++){
+if(hist[i].id !== id) filtered.push(hist[i]);
+}
+saveHistory(filtered);
+}
+function getTrainingDaysFromHistory(){
+var hist = getHistory();
+var days = [];
+for(var i=0;i<hist.length;i++){
+if(days.indexOf(hist[i].date) === -1) days.push(hist[i].date);
+}
+days.sort();
+return days;
+}
+
+function computeStreak(){
+var days = getTrainingDaysFromHistory();
+if(days.length === 0) return {current: 0, best: 0};
+var best = 0, run = 0, prev = null;
+for(var i=0;i<days.length;i++){
+if(prev === null) run = 1;
+else if(diffDays(prev, days[i]) === 1) run++;
+else run = 1;
+if(run > best) best = run;
+prev = days[i];
+}
+var today = getToday();
+var yesterday = offsetDate(today, -1);
+var lastDay = days[days.length-1];
+var current = 0;
+var startStr = null;
+if(lastDay === today) startStr = today;
+else if(lastDay === yesterday) startStr = yesterday;
+if(startStr){
+current = 1;
+var expected = offsetDate(startStr, -1);
+for(var j = days.length-2; j >= 0; j--){
+if(days[j] === expected){ current++; expected = offsetDate(expected, -1); }
+else break;
+}
+}
+return {current: current, best: best};
+}
+function updateStreak(){
+var s = computeStreak();
+get('streak-current').innerText = s.current;
+get('streak-best').innerText = s.best;
+}
+
+function renderHistory(){
+var hist = getHistory();
+var container = get('history-list');
+container.innerHTML = '';
+if(hist.length === 0){
+var empty = document.createElement('div');
+empty.className = 'history-empty';
+empty.innerText = 'هنوز تمرینی ثبت نشده. اولین تمرینت رو انجام بده! 💪';
+container.appendChild(empty);
+return;
+}
+var groups = {};
+for(var i=0;i<hist.length;i++){
+var d = hist[i].date;
+if(!groups[d]) groups[d] = [];
+groups[d].push(hist[i]);
+}
+var dates = [];
+for(var dd in groups){ dates.push(dd); }
+dates.sort().reverse();
+for(var di=0;di<dates.length;di++){
+var dateStr = dates[di];
+var label = dateStr;
+if(dateStr === getToday()) label = 'امروز (' + dateStr + ')';
+else if(dateStr === offsetDate(getToday(), -1)) label = 'دیروز (' + dateStr + ')';
+var header = document.createElement('div');
+header.style.color = 'var(--green-color)';
+header.style.fontWeight = 'bold';
+header.style.marginTop = '12px';
+header.style.marginBottom = '6px';
+header.style.fontSize = '14px';
+header.innerText = '📅 ' + label;
+container.appendChild(header);
+for(var j=0;j<groups[dateStr].length;j++){
+var e = groups[dateStr][j];
+var item = document.createElement('div');
+item.className = 'history-item';
+item.innerText = '✓ ' + e.exercise + ' (' + e.dayName + ')';
+container.appendChild(item);
+}
+}
+}
+
+function toggleTheme(){
 document.body.classList.toggle('light-mode');
 localStorage.setItem('theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
 }
 
-let timeLeft = 60;
-let timerInterval;
-let isRunning = false;
+var timeLeft = 60;
+var timerInterval;
+var isRunning = false;
 
-function updateTimerDisplay() {
-let minutes = Math.floor(timeLeft / 60);
-let seconds = timeLeft % 60;
-document.getElementById('timer-display').innerText = (minutes < 10 ? '0' : '') + minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
+function updateTimerDisplay(){
+var minutes = Math.floor(timeLeft / 60);
+var seconds = timeLeft % 60;
+get('timer-display').innerText = (minutes<10?'0':'') + minutes + ':' + (seconds<10?'0':'') + seconds;
 }
-
-function startTimer() {
-if (!isRunning) {
+function startTimer(){
+if(!isRunning){
 isRunning = true;
-timerInterval = setInterval(() => {
-if (timeLeft > 0) {
+timerInterval = setInterval(function(){
+if(timeLeft > 0){
 timeLeft--;
 updateTimerDisplay();
 } else {
 clearInterval(timerInterval);
 isRunning = false;
-alert("زمان استراحت تمام شد! (Time's up!)");
+alert("زمان استراحت تمام شد!");
 timeLeft = 60;
 updateTimerDisplay();
 }
 }, 1000);
 }
 }
-function stopTimer() { clearInterval(timerInterval); isRunning = false; }
-function resetTimer() { stopTimer(); timeLeft = 60; updateTimerDisplay(); }
+function stopTimer(){ clearInterval(timerInterval); isRunning = false; }
+function resetTimer(){ stopTimer(); timeLeft = 60; updateTimerDisplay(); }
 
-let swTime = 0;
-let swInterval;
-let isSwRunning = false;
+var swTime = 0;
+var swInterval;
+var isSwRunning = false;
 
-function updateStopwatchDisplay() {
-let minutes = Math.floor(swTime / 60);
-let seconds = swTime % 60;
-document.getElementById('stopwatch-display').innerText = (minutes < 10 ? '0' : '') + minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
+function updateStopwatchDisplay(){
+var minutes = Math.floor(swTime / 60);
+var seconds = swTime % 60;
+get('stopwatch-display').innerText = (minutes<10?'0':'') + minutes + ':' + (seconds<10?'0':'') + seconds;
 }
-function startStopwatch() {
-if (!isSwRunning) {
+function startStopwatch(){
+if(!isSwRunning){
 isSwRunning = true;
-swInterval = setInterval(() => { swTime++; updateStopwatchDisplay(); }, 1000);
+swInterval = setInterval(function(){ swTime++; updateStopwatchDisplay(); }, 1000);
 }
 }
-function stopStopwatch() { clearInterval(swInterval); isSwRunning = false; }
-function resetStopwatch() { stopStopwatch(); swTime = 0; updateStopwatchDisplay(); }
+function stopStopwatch(){ clearInterval(swInterval); isSwRunning = false; }
+function resetStopwatch(){ stopStopwatch(); swTime = 0; updateStopwatchDisplay(); }
 
-function saveBodyInfo() {
-localStorage.setItem('weight', document.getElementById('weight-input').value);
-localStorage.setItem('height', document.getElementById('height-input').value);
+function saveBodyInfo(){
+localStorage.setItem('weight', get('weight-input').value);
+localStorage.setItem('height', get('height-input').value);
 }
-
-function calculateBMI() {
-let weight = parseFloat(document.getElementById('weight-input').value);
-let heightCm = parseFloat(document.getElementById('height-input').value);
-let resultDiv = document.getElementById('bmi-result');
-
-if (!weight || !heightCm || weight <= 0 || heightCm <= 0) {
-resultDiv.innerText = "مقادیر معتبر وارد کنید! (Enter valid data)";
+function calculateBMI(){
+var weight = parseFloat(get('weight-input').value);
+var heightCm = parseFloat(get('height-input').value);
+var resultDiv = get('bmi-result');
+if(!weight || !heightCm || weight <= 0 || heightCm <= 0){
+resultDiv.innerText = "مقادیر معتبر وارد کنید!";
 resultDiv.style.color = "red";
 return;
 }
-let heightM = heightCm / 100;
-let bmi = weight / (heightM * heightM);
+var heightM = heightCm / 100;
+var bmi = weight / (heightM * heightM);
 bmi = bmi.toFixed(1);
-let status = ""; let color = "";
-
-if (bmi < 18.5) { status = "کمبود وزن (Underweight)"; color = "#3498db"; }
-else if (bmi >= 18.5 && bmi < 24.9) { status = "وزن نرمال (Normal)"; color = "#2ecc71"; }
-else if (bmi >= 25 && bmi < 29.9) { status = "اضافه وزن (Overweight)"; color = "#f39c12"; }
-else { status = "چاقی (Obese)"; color = "#e74c3c"; }
-
+var status = "";
+var color = "";
+if(bmi < 18.5){ status = "کمبود وزن"; color = "#3498db"; }
+else if(bmi >= 18.5 && bmi < 24.9){ status = "وزن نرمال"; color = "#2ecc71"; }
+else if(bmi >= 25 && bmi < 29.9){ status = "اضافه وزن"; color = "#f39c12"; }
+else { status = "چاقی"; color = "#e74c3c"; }
 resultDiv.innerText = "شاخص: " + bmi + " - " + status;
 resultDiv.style.color = color;
 }
 
-let waterCount = parseInt(localStorage.getItem('water')) || 0;
-const waterGoal = 8;
+var waterCount = parseInt(localStorage.getItem('water')) || 0;
+var waterGoal = 8;
 
-function updateWaterDisplay() {
-document.getElementById('water-display').innerText = waterCount + " / " + waterGoal;
+function updateWaterDisplay(){
+get('water-display').innerText = waterCount + " / " + waterGoal;
 }
-function addWater() {
-if (waterCount < waterGoal) {
+function addWater(){
+if(waterCount < waterGoal){
 waterCount++;
 localStorage.setItem('water', waterCount);
 updateWaterDisplay();
-if (waterCount === waterGoal) {
-alert("آفرین! هدف آب خوردن امروز کامل شد! (Hydration Goal Reached!) 💧");
+if(waterCount === waterGoal){
+alert("آفرین! هدف آب خوردن امروز کامل شد! 💧");
 }
 }
 }
-function resetWater() {
+function resetWater(){
 waterCount = 0;
 localStorage.setItem('water', 0);
 updateWaterDisplay();
 }
 
-function saveNotes() {
-localStorage.setItem('dailyNotes', document.getElementById('notes-input').value);
+function saveDayNote(){
+if(currentDay){
+localStorage.setItem('notes_' + currentDay, get('day-note-input').value);
+}
 }
 
-function showExercises(day, btnElement) {
-document.getElementById('exercise-box').style.display = 'block';
-document.querySelectorAll('.day-btn').forEach(btn => btn.classList.remove('active'));
+function showExercises(day, btnElement){
+currentDay = day;
+get('exercise-box').classList.remove('hidden');
+var allBtns = document.querySelectorAll('.day-btn');
+for(var i=0;i<allBtns.length;i++){ allBtns[i].classList.remove('active'); }
 btnElement.classList.add('active');
-document.getElementById('day-title').innerText = 'برنامه ' + dayNames[day];
+get('day-title').innerText = 'برنامه ' + dayNames[day];
 
-let listContainer = document.getElementById('exercise-list');
+var listContainer = get('exercise-list');
 listContainer.innerHTML = '';
 
-trainingData[day].forEach(function(exerciseText, index) {
-let uniqueId = day + '-' + index;
-let isDone = localStorage.getItem(uniqueId) === 'true';
+var exercises = trainingData[day];
+for(var exIdx=0; exIdx<exercises.length; exIdx++){
+(function(exerciseText, index){
+var uniqueId = day + '-' + index;
+var isDone = localStorage.getItem(uniqueId) === 'true';
 
-let div = document.createElement('div');
+var div = document.createElement('div');
 div.className = 'exercise-item';
-if (isDone) div.classList.add('done');
+if(isDone) div.classList.add('done');
 
-let span = document.createElement('span');
+var span = document.createElement('span');
 span.innerText = exerciseText;
 span.style.flex = "1";
 
-let btn = document.createElement('button');
+var btn = document.createElement('button');
 btn.innerText = 'انجام شد (Done) ✅';
 btn.className = 'done-btn';
 
-btn.onclick = function() {
+btn.onclick = function(){
 div.classList.toggle('done');
-if (div.classList.contains('done')) {
+if(div.classList.contains('done')){
 localStorage.setItem(uniqueId, 'true');
+addHistoryEntry(day, index, exerciseText);
 } else {
 localStorage.removeItem(uniqueId);
+removeHistoryEntry(day, index);
 }
 updateProgress();
-checkDayCompletion(day);
+updateStreak();
+renderHistory();
 };
 
 div.appendChild(span);
 div.appendChild(btn);
 listContainer.appendChild(div);
-});
+})(exercises[exIdx], exIdx);
+}
 updateProgress();
+
+get('day-note-box').classList.remove('hidden');
+get('day-note-title').innerText = '📝 یادداشت ' + dayNames[day];
+get('day-note-input').value = localStorage.getItem('notes_' + day) || '';
 }
 
-function updateProgress() {
-let totalExercises = 0;
-let completedExercises = 0;
-for (let day in trainingData) {
-trainingData[day].forEach((_, index) => {
+function updateProgress(){
+var totalExercises = 0;
+var completedExercises = 0;
+for(var day in trainingData){
+var exs = trainingData[day];
+for(var i=0;i<exs.length;i++){
 totalExercises++;
-if (localStorage.getItem(day + '-' + index) === 'true') completedExercises++;
-});
+if(localStorage.getItem(day + '-' + i) === 'true') completedExercises++;
 }
-let percentage = Math.round((completedExercises / totalExercises) * 100) || 0;
-let bar = document.getElementById('progress-bar');
+}
+var percentage = Math.round((completedExercises / totalExercises) * 100) || 0;
+var bar = get('progress-bar');
 bar.style.width = percentage + '%';
-document.getElementById('progress-text').innerText = percentage + '% تکمیل شده (Completed)';
-
-if (percentage < 30) bar.style.backgroundColor = '#ff4b2b';
-else if (percentage < 70) bar.style.backgroundColor = '#f39c12';
+get('progress-text').innerText = percentage + '% تکمیل شده (Completed)';
+if(percentage < 30) bar.style.backgroundColor = '#ff4b2b';
+else if(percentage < 70) bar.style.backgroundColor = '#f39c12';
 else bar.style.backgroundColor = '#4ecca3';
 }
 
-function checkDayCompletion(day) {
-let allDone = true;
-trainingData[day].forEach((_, index) => {
-if (localStorage.getItem(day + '-' + index) !== 'true') allDone = false;
-});
-if (allDone) {
-// به جای کاغذرنگی، یه پیام ساده نشون میده
-console.log("Day completed!");
-}
-}
-
-function resetAll() {
-if (confirm("آیا مطمئنی می‌خوای همه چیز پاک بشه؟ (Are you sure?)")) {
+function resetAll(){
+if(confirm("آیا مطمئنی می‌خوای همه چیز (تمرین‌ها، تاریخچه، استریک) پاک بشه؟")){
 localStorage.clear();
 location.reload();
 }
 }
 
-window.onload = function() {
-if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-mode');
-if (localStorage.getItem('weight')) document.getElementById('weight-input').value = localStorage.getItem('weight');
-if (localStorage.getItem('height')) document.getElementById('height-input').value = localStorage.getItem('height');
-if (localStorage.getItem('dailyNotes')) document.getElementById('notes-input').value = localStorage.getItem('dailyNotes');
-
+window.onload = function(){
+if(localStorage.getItem('theme') === 'light') document.body.classList.add('light-mode');
+if(localStorage.getItem('weight')) get('weight-input').value = localStorage.getItem('weight');
+if(localStorage.getItem('height')) get('height-input').value = localStorage.getItem('height');
 updateWaterDisplay();
 updateProgress();
 updateTimerDisplay();
 updateStopwatchDisplay();
+
+if(localStorage.getItem('dailyNotes')){
+var dayMap = {0:'yekshanbe', 1:'doshanbe', 2:'seshanbe', 3:'chaharshanbe', 4:'panjshanbe', 5:'jome', 6:'shanbe'};
+var dow = dayMap[new Date().getDay()];
+if(dow && !localStorage.getItem('notes_' + dow)){
+localStorage.setItem('notes_' + dow, localStorage.getItem('dailyNotes'));
+}
+localStorage.removeItem('dailyNotes');
+}
+
+var hist = getHistory();
+for(var day in trainingData){
+var exs = trainingData[day];
+for(var i=0;i<exs.length;i++){
+if(localStorage.getItem(day + '-' + i) === 'true'){
+var found = false;
+for(var h=0;h<hist.length;h++){
+if(hist[h].id === day + '-' + i){ found = true; break; }
+}
+if(!found){ addHistoryEntry(day, i, exs[i]); }
+}
+}
+}
+
+updateStreak();
+renderHistory();
 };
 </script>
 </body>
