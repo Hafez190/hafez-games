@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بازی حافظه</title>
+<style>
+  :root{
+    --bg:#101623;
+    --card-bg:#182338;
+    --card-front:#223052;
+    --card-back:#2e4170;
+    --accent:#4ecca3;
+    --accent2:#e94560;
+    --text:#eaf0ff;
+    --muted:#9fb0c8;
+    --matched:#2e8b57;
+    --border:#2b3b5e;
+    --gold:#f39c12;
+  }
+  body.light{
+    --bg:#f2f5fa;
+    --card-bg:#ffffff;
+    --card-front:#d8e2f0;
+    --card-back:#b8c9e0;
+    --accent:#1f8a6f;
+    --accent2:#c0354b;
+    --text:#1a2333;
+    --muted:#5d6b82;
+    --matched:#2e8b57;
+    --border:#d5dde9;
+    --gold:#b9770e;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Tahoma,sans-serif;
+    direction:rtl;
+    min-height:100vh;
+    padding:14px;
+    transition:background .3s,color .3s;
+  }
+  .app{max-width:600px;margin:0 auto}
+  .hidden{display:none!important}
+
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+    gap:8px;
+  }
+  .topbar h1{margin:0;font-size:20px;color:var(--accent)}
+  .top-btns{display:flex;gap:6px}
+  .icon-btn{
+    background:var(--card-bg);
+    color:var(--text);
+    border:2px solid var(--accent);
+    border-radius:10px;
+    padding:6px 10px;
+    cursor:pointer;
+    font-family:inherit;
+    font-size:16px;
+    font-weight:bold;
+  }
+
+  .selectors{
+    display:flex;
+    gap:8px;
+    margin-bottom:14px;
+    flex-wrap:wrap;
+  }
+  .selectors select{
+    flex:1;
+    min-width:140px;
+    padding:10px;
+    border-radius:10px;
+    border:2px solid var(--border);
+    background:var(--card-bg);
+    color:var(--text);
+    font-family:inherit;
+    font-size:14px;
+    cursor:pointer;
+  }
+  .selectors select:focus{outline:none;border-color:var(--accent)}
+
+  .stats{
+    display:flex;
+    justify-content:space-around;
+    background:var(--card-bg);
+    border-radius:14px;
+    padding:10px;
+    margin-bottom:14px;
+    gap:6px;
+    box-shadow:0 6px 16px rgba(0,0,0,.2);
+  }
+  .stat{text-align:center;flex:1}
+  .stat-label{font-size:11px;color:var(--muted);margin-bottom:3px}
+  .stat-value{font-size:18px;font-weight:bold;color:var(--accent)}
+
+  .board{
+    display:grid;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .board.easy{grid-template-columns:repeat(4,1fr)}
+  .board.hard{grid-template-columns:repeat(6,1fr)}
+
+  .card{
+    aspect-ratio:1/1;
+    perspective:800px;
+    cursor:pointer;
+  }
+  .card-inner{
+    position:relative;
+    width:100%;
+    height:100%;
+    transform-style:preserve-3d;
+    transition:transform .45s;
+    border-radius:10px;
+  }
+  .card.flipped .card-inner{transform:rotateY(180deg)}
+  .card-front,
+  .card-back{
+    position:absolute;
+    inset:0;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+    user-select:none;
+  }
+  .card-front{
+    background:var(--card-front);
+    color:var(--muted);
+    border:2px solid var(--border);
+    font-size:22px;
+    font-weight:bold;
+  }
+  .card-back{
+    background:var(--card-back);
+    transform:rotateY(180deg);
+    border:2px solid var(--accent);
+    font-size:32px;
+  }
+  .board.hard .card-back{font-size:22px}
+  .board.hard .card-front{font-size:16px}
+  .card.matched .card-back{
+    background:var(--matched);
+    border-color:var(--matched);
+    animation:matchPop .4s ease;
+  }
+  @keyframes matchPop{
+    0%{transform:rotateY(180deg) scale(1)}
+    50%{transform:rotateY(180deg) scale(1.15)}
+    100%{transform:rotateY(180deg) scale(1)}
+  }
+  .card.matched{cursor:default}
+
+  .controls{display:flex;gap:10px}
+  .btn{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+  }
+  .btn-primary{background:var(--accent);color:#0b1220}
+  .btn:hover{opacity:.85}
+
+  .win-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:100;
+    padding:16px;
+    animation:fadeIn .3s;
+  }
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .win-box{
+    background:var(--card-bg);
+    border-radius:20px;
+    padding:26px 22px;
+    text-align:center;
+    max-width:360px;
+    width:100%;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+    animation:pop .4s;
+  }
+  @keyframes pop{
+    0%{transform:scale(.7);opacity:0}
+    70%{transform:scale(1.05)}
+    100%{transform:scale(1);opacity:1}
+  }
+  .win-emoji{font-size:54px;margin-bottom:6px}
+  .win-box h2{margin:0 0 12px;color:var(--accent);font-size:24px}
+  .win-score-big{
+    font-size:48px;
+    font-weight:bold;
+    color:var(--gold);
+    margin:10px 0;
+    text-shadow:0 0 20px rgba(243,156,18,.4);
+  }
+  .win-score-label{
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:12px;
+  }
+  .win-breakdown{
+    background:var(--bg);
+    border-radius:12px;
+    padding:12px;
+    margin:12px 0;
+    text-align:right;
+    font-size:14px;
+  }
+  .win-breakdown-line{
+    display:flex;
+    justify-content:space-between;
+    padding:4px 0;
+    color:var(--muted);
+  }
+  .win-breakdown-line strong{color:var(--text)}
+  .win-breakdown-total{
+    border-top:1px dashed var(--border);
+    margin-top:6px;
+    padding-top:8px;
+    font-weight:bold;
+    color:var(--accent);
+  }
+  .new-record{
+    color:var(--gold);
+    font-weight:bold;
+    font-size:14px;
+    margin-top:8px;
+    animation:pulse 1s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1}
+    50%{opacity:.5}
+  }
+  .win-btn{
+    margin-top:14px;
+    width:100%;
+    padding:12px;
+    background:var(--accent);
+    color:#0b1220;
+    border:none;
+    border-radius:10px;
+    font-family:inherit;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+  }
+  .win-btn-secondary{
+    background:transparent;
+    color:var(--accent);
+    border:2px solid var(--accent);
+    margin-top:8px;
+  }
+
+  .confetti{
+    position:fixed;
+    top:-40px;
+    pointer-events:none;
+    z-index:99;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    0%{transform:translateY(0) rotate(0);opacity:1}
+    100%{transform:translateY(110vh) rotate(360deg);opacity:.7}
+  }
+
+  @media (max-width:400px){
+    .topbar h1{font-size:17px}
+    .stat-value{font-size:15px}
+    .stat-label{font-size:10px}
+    .board.hard .card-back{font-size:18px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <h1>🧠 بازی حافظه</h1>
+    <div class="top-btns">
+      <button class="icon-btn" id="sound-btn" onclick="toggleSound()">🔊</button>
+      <button class="icon-btn" onclick="toggleTheme()">☀️🌙</button>
+    </div>
+  </div>
+
+  <div class="selectors">
+    <select id="mode-select" onchange="onModeChange()">
+      <option value="easy">آسان ۴×۴ (۸ جفت)</option>
+      <option value="hard">سخت ۶×۶ (۱۸ جفت)</option>
+    </select>
+    <select id="theme-select" onchange="onThemeChange()">
+      <option value="sports">ورزشی ⚽</option>
+      <option value="fruits">میوه‌ها 🍎</option>
+      <option value="animals">حیوانات 🦁</option>
+    </select>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">حرکت‌ها</div>
+      <div class="stat-value" id="moves-count">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">زمان</div>
+      <div class="stat-value" id="timer">00:00</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">بهترین امتیاز</div>
+      <div class="stat-value" id="best-score">—</div>
+    </div>
+  </div>
+
+  <div class="board easy" id="board"></div>
+
+  <div class="controls">
+    <button class="btn btn-primary" onclick="newGame()">🔄 بازی جدید</button>
+  </div>
+
+</div>
+
+<div class="win-overlay hidden" id="win-overlay">
+  <div class="win-box">
+    <div class="win-emoji">🏆</div>
+    <h2>آفرین!</h2>
+    <div class="win-score-big" id="win-total">0</div>
+    <div class="win-score-label">امتیاز شما</div>
+
+    <div class="win-breakdown">
+      <div class="win-breakdown-line">
+        <span>⏱ امتیاز سرعت</span>
+        <strong id="win-speed">0</strong>
+      </div>
+      <div class="win-breakdown-line">
+        <span>🎯 امتیاز حرکت</span>
+        <strong id="win-moves-pts">0</strong>
+      </div>
+      <div class="win-breakdown-line win-breakdown-total">
+        <span>مجموع</span>
+        <strong id="win-total-2">0</strong>
+      </div>
+    </div>
+
+    <div class="new-record hidden" id="new-record-msg">🎉 رکورد جدید زدی!</div>
+
+    <button class="win-btn" onclick="closeWin(); newGame()">بازی دوباره 🔄</button>
+  </div>
+</div>
+
+<script>
+  // ============ تنظیمات ============
+  var THEMES = {
+    sports: ["⚽","🏀","🎾","⚾","🏐","🎱","🏓","🎳","🏈","🎿","🏸","🥊","🏒","⛳","🏹","🎯","🥅","🎽"],
+    fruits: ["🍎","🍊","🍋","🍌","🍉","🍇","🍓","🍒","🍑","🥝","🍍","🥥","🍅","🥑","🍐","🍈","🍏","🫐"],
+    animals: ["🐶","🐱","🐭","🐹","🐰","🦊","🐻","🐼","🐨","🐯","🦁","🐮","🐷","🐸","🐵","🦉","🐔","🐧"]
+  };
+
+  var MODES = {
+    easy: { cols: 4, pairs: 8 },
+    hard: { cols: 6, pairs: 18 }
+  };
+
+  var currentMode = 'easy';
+  var currentTheme = 'sports';
+
+  var movesCount = 0;
+  var timerSeconds = 0;
+  var timerInterval = null;
+  var timerStarted = false;
+  var firstCard = null;
+  var lock = false;
+  var matchedPairs = 0;
+  var gameFinished = false;
+
+  var soundOn = true;
+  var audioCtx = null;
+
+  function get(id){ return document.getElementById(id); }
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+
+  // ============ صدا ============
+  function getCtx(){
+    if(!audioCtx){
+      try{
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }catch(e){ return null; }
+    }
+    return audioCtx;
+  }
+
+  function beep(freq, dur, type, vol){
+    if(!soundOn) return;
+    var ctx = getCtx();
+    if(!ctx) return;
+    try{
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.value = freq;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      var t = ctx.currentTime;
+      gain.gain.setValueAtTime(vol || 0.08, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.start(t);
+      osc.stop(t + dur);
+    }catch(e){}
+  }
+
+  function playFlip(){ beep(500, 0.07, 'sine', 0.05); }
+  function playMatch(){
+    beep(700, 0.1, 'triangle', 0.07);
+    setTimeout(function(){ beep(950, 0.15, 'triangle', 0.07); }, 100);
+  }
+  function playWrong(){
+    beep(220, 0.18, 'sawtooth', 0.05);
+  }
+  function playWin(){
+    var notes = [523, 659, 784, 1046];
+    for(var i = 0; i < notes.length; i++){
+      (function(n, idx){
+        setTimeout(function(){ beep(n, 0.28, 'triangle', 0.1); }, idx * 160);
+      })(notes[i], i);
+    }
+  }
+
+  function toggleSound(){
+    soundOn = !soundOn;
+    localStorage.setItem('memorySound', soundOn ? 'on' : 'off');
+    get('sound-btn').innerText = soundOn ? '🔊' : '🔇';
+    if(soundOn) playFlip();
+  }
+
+  // ============ تم روز/شب ============
+  function toggleTheme(){
+    document.body.classList.toggle('light');
+    var isLight = document.body.classList.contains('light');
+    localStorage.setItem('memoryTheme', isLight ? 'light' : 'dark');
+  }
+
+  // ============ ابزارها ============
+  function formatTime(sec){
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return pad(m) + ':' + pad(s);
+  }
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function buildDeck(){
+    var pool = THEMES[currentTheme];
+    var pairs = MODES[currentMode].pairs;
+    var chosen = pool.slice(0, pairs);
+    var deck = [];
+    for(var i = 0; i < chosen.length; i++){
+      deck.push(chosen[i]);
+      deck.push(chosen[i]);
+    }
+    return shuffle(deck);
+  }
+
+  // ============ امتیازدهی ============
+  function calculateScore(mode, seconds, moves){
+    var speedPts = 0;
+    var movePts = 0;
+
+    if(mode === 'easy'){
+      if(seconds <= 60) speedPts = 10;
+      else if(seconds <= 90) speedPts = 8;
+      else if(seconds <= 120) speedPts = 6;
+      else if(seconds <= 180) speedPts = 4;
+      else if(seconds <= 240) speedPts = 2;
+      else speedPts = 0;
+
+      if(moves <= 10) movePts = 10;
+      else if(moves <= 13) movePts = 8;
+      else if(moves <= 16) movePts = 6;
+      else if(moves <= 20) movePts = 4;
+      else if(moves <= 25) movePts = 2;
+      else movePts = 0;
+    } else {
+      if(seconds <= 120) speedPts = 15;
+      else if(seconds <= 180) speedPts = 12;
+      else if(seconds <= 240) speedPts = 9;
+      else if(seconds <= 360) speedPts = 6;
+      else if(seconds <= 480) speedPts = 3;
+      else speedPts = 0;
+
+      if(moves <= 24) movePts = 15;
+      else if(moves <= 30) movePts = 12;
+      else if(moves <= 38) movePts = 9;
+      else if(moves <= 46) movePts = 6;
+      else if(moves <= 56) movePts = 3;
+      else movePts = 0;
+    }
+
+    return { speed: speedPts, moves: movePts, total: speedPts + movePts };
+  }
+
+  function getBestKey(){
+    return 'memoryBest_' + currentMode + '_' + currentTheme;
+  }
+  function getBestScore(){
+    try{
+      var raw = localStorage.getItem(getBestKey());
+      if(raw !== null){ return parseInt(raw); }
+    }catch(e){}
+    return null;
+  }
+  function saveBestScore(score){
+    localStorage.setItem(getBestKey(), score);
+  }
+  function updateBestDisplay(){
+    var b = getBestScore();
+    get('best-score').innerText = (b === null) ? '—' : b;
+  }
+
+  // ============ رندر برد ============
+  function renderBoard(deck){
+    var board = get('board');
+    board.innerHTML = '';
+    board.className = 'board ' + currentMode;
+
+    for(var i = 0; i < deck.length; i++){
+      (function(index, emoji){
+        var card = document.createElement('div');
+        card.className = 'card';
+
+        var inner = document.createElement('div');
+        inner.className = 'card-inner';
+
+        var front = document.createElement('div');
+        front.className = 'card-front';
+        front.innerText = '?';
+
+        var back = document.createElement('div');
+        back.className = 'card-back';
+        back.innerText = emoji;
+
+        inner.appendChild(front);
+        inner.appendChild(back);
+        card.appendChild(inner);
+
+        card.addEventListener('click', function(){ onCardClick(card, emoji); });
+        board.appendChild(card);
+      })(i, deck[i]);
+    }
+  }
+
+  // ============ تایمر ============
+  function startTimer(){
+    if(timerStarted) return;
+    timerStarted = true;
+    timerInterval = setInterval(function(){
+      timerSeconds++;
+      get('timer').innerText = formatTime(timerSeconds);
+    }, 1000);
+  }
+
+  function stopTimer(){
+    clearInterval(timerInterval);
+    timerStarted = false;
+  }
+
+  // ============ منطق بازی ============
+  function onCardClick(card, emoji){
+    if(lock) return;
+    if(gameFinished) return;
+    if(card.classList.contains('flipped')) return;
+    if(card.classList.contains('matched')) return;
+
+    startTimer();
+    card.classList.add('flipped');
+    playFlip();
+
+    if(!firstCard){
+      firstCard = { card: card, emoji: emoji };
+      return;
+    }
+
+    movesCount++;
+    get('moves-count').innerText = movesCount;
+
+    var second = { card: card, emoji: emoji };
+
+    if(firstCard.emoji === second.emoji){
+      firstCard.card.classList.add('matched');
+      second.card.classList.add('matched');
+      matchedPairs++;
+      setTimeout(playMatch, 80);
+      firstCard = null;
+
+      if(matchedPairs === MODES[currentMode].pairs){
+        setTimeout(onWin, 500);
+      }
+    } else {
+      lock = true;
+      setTimeout(playWrong, 100);
+      var a = firstCard.card;
+      var b = second.card;
+      setTimeout(function(){
+        a.classList.remove('flipped');
+        b.classList.remove('flipped');
+        lock = false;
+      }, 800);
+      firstCard = null;
+    }
+  }
+
+  function onWin(){
+    stopTimer();
+    gameFinished = true;
+
+    var score = calculateScore(currentMode, timerSeconds, movesCount);
+
+    get('win-total').innerText = score.total;
+    get('win-total-2').innerText = score.total;
+    get('win-speed').innerText = score.speed + ' امتیاز';
+    get('win-moves-pts').innerText = score.moves + ' امتیاز';
+
+    var best = getBestScore();
+    var isNewRecord = false;
+    if(best === null || score.total > best){
+      isNewRecord = true;
+      saveBestScore(score.total);
+    }
+
+    var nr = get('new-record-msg');
+    if(isNewRecord){ nr.classList.remove('hidden'); }
+    else { nr.classList.add('hidden'); }
+
+    updateBestDisplay();
+    get('win-overlay').classList.remove('hidden');
+    launchConfetti();
+    playWin();
+  }
+
+  function closeWin(){
+    get('win-overlay').classList.add('hidden');
+  }
+
+  function newGame(){
+    stopTimer();
+    timerSeconds = 0;
+    movesCount = 0;
+    matchedPairs = 0;
+    firstCard = null;
+    lock = false;
+    timerStarted = false;
+    gameFinished = false;
+
+    get('moves-count').innerText = '0';
+    get('timer').innerText = '00:00';
+    closeWin();
+
+    renderBoard(buildDeck());
+    updateBestDisplay();
+  }
+
+  // ============ تغییر حالت/تم ============
+  function onModeChange(){
+    var newMode = get('mode-select').value;
+    if(newMode === currentMode) return;
+    if(movesCount > 0 && !gameFinished){
+      if(!confirm('بازی فعلی نیمه‌کاره است. مطمئنی می‌خواهی حالت را عوض کنی؟')){
+        get('mode-select').value = currentMode;
+        return;
+      }
+    }
+    currentMode = newMode;
+    newGame();
+  }
+
+  function onThemeChange(){
+    var newTheme = get('theme-select').value;
+    if(newTheme === currentTheme) return;
+    if(movesCount > 0 && !gameFinished){
+      if(!confirm('بازی فعلی نیمه‌کاره است. مطمئنی می‌خواهی تم را عوض کنی؟')){
+        get('theme-select').value = currentTheme;
+        return;
+      }
+    }
+    currentTheme = newTheme;
+    newGame();
+  }
+
+  // ============ کانفتی ============
+  function launchConfetti(){
+    var emojis = ["🎉","🎊","⭐","✨","🏆","💚","❤️","🔥","⚽","🏀","🎾","🥇"];
+    for(var i = 0; i < 40; i++){
+      (function(){
+        var el = document.createElement('div');
+        el.className = 'confetti';
+        el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 100 + '%';
+        el.style.fontSize = (18 + Math.random() * 22) + 'px';
+        el.style.animationDuration = (2 + Math.random() * 2) + 's';
+        el.style.animationDelay = (Math.random() * 0.8) + 's';
+        document.body.appendChild(el);
+        setTimeout(function(){ el.remove(); }, 5000);
+      })();
+    }
+  }
+
+  // ============ شروع ============
+  window.addEventListener('load', function(){
+    if(localStorage.getItem('memoryTheme') === 'light'){
+      document.body.classList.add('light');
+    }
+    if(localStorage.getItem('memorySound') === 'off'){
+      soundOn = false;
+      get('sound-btn').innerText = '🔇';
+    }
+    newGame();
+  });
+</script>
+</body>
+</html>
