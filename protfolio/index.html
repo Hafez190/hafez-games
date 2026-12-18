@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حافظ | رزومه شخصی</title>
+<style>
+:root{
+--bg:#101623;
+--card:#182338;
+--item:#223052;
+--accent:#4ecca3;
+--accent2:#e94560;
+--text:#eaf0ff;
+--muted:#9fb0c8;
+--border:#2b3b5e;
+}
+body.light{
+--bg:#f2f5fa;
+--card:#ffffff;
+--item:#e8edf5;
+--accent:#1f8a6f;
+--accent2:#c0354b;
+--text:#1a2333;
+--muted:#5d6b82;
+--border:#d5dde9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Tahoma,sans-serif;
+direction:rtl;
+line-height:1.9;
+transition:background .3s,color .3s;
+}
+.container{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px 0 20px;
+}
+.logo{font-weight:bold;color:var(--accent);font-size:17px}
+.theme-btn{
+background:var(--card);
+color:var(--text);
+border:2px solid var(--accent);
+border-radius:10px;
+padding:6px 12px;
+cursor:pointer;
+font-family:inherit;
+font-size:13px;
+font-weight:bold;
+}
+
+.hero{
+background:var(--card);
+border-radius:20px;
+padding:28px 22px;
+display:flex;
+align-items:center;
+gap:22px;
+flex-wrap:wrap;
+box-shadow:0 12px 30px rgba(0,0,0,.25);
+animation:fadeUp .6s ease both;
+}
+.hero-photo{
+width:110px;
+height:110px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid var(--accent);
+flex-shrink:0;
+}
+.hero-text{flex:1;min-width:200px}
+.hero h1{margin:0 0 6px;font-size:26px;color:var(--accent2)}
+.hero .subtitle{color:var(--muted);font-size:14px;margin:0 0 12px}
+.hero-btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+display:inline-block;
+padding:10px 18px;
+border-radius:10px;
+font-weight:bold;
+font-size:14px;
+text-decoration:none;
+font-family:inherit;
+cursor:pointer;
+border:none;
+}
+.btn-primary{background:var(--accent);color:#0b1220}
+.btn-outline{background:transparent;border:2px solid var(--accent);color:var(--accent)}
+.btn:hover{opacity:.85}
+
+section{margin-top:26px;animation:fadeUp .6s ease both}
+section h2{
+font-size:20px;
+color:var(--accent);
+margin:0 0 14px;
+}
+.card{
+background:var(--card);
+border-radius:16px;
+padding:20px;
+box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+.about-text{color:var(--text);font-size:15px;margin:0}
+
+.skill{margin-bottom:16px}
+.skill:last-child{margin-bottom:0}
+.skill-head{
+display:flex;
+justify-content:space-between;
+font-size:14px;
+font-weight:bold;
+margin-bottom:6px;
+}
+.skill-name{color:var(--text)}
+.skill-percent{color:var(--muted);font-size:13px}
+.skill-bar{background:var(--item);height:10px;border-radius:10px;overflow:hidden}
+.skill-fill{
+height:100%;
+background:linear-gradient(90deg,var(--accent),var(--accent2));
+border-radius:10px;
+width:0;
+transition:width 1.2s ease;
+}
+
+.projects{display:grid;grid-template-columns:1fr;gap:12px}
+.project{
+display:flex;
+align-items:center;
+gap:14px;
+background:var(--card);
+border-radius:14px;
+padding:14px 16px;
+text-decoration:none;
+color:var(--text);
+transition:transform .2s,box-shadow .2s;
+border-right:4px solid var(--accent);
+}
+.project:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.project-icon{font-size:32px;flex-shrink:0}
+.project-info{flex:1;min-width:0}
+.project-title{font-weight:bold;font-size:16px;margin-bottom:2px}
+.project-desc{font-size:13px;color:var(--muted)}
+.project-arrow{color:var(--accent);font-size:20px}
+
+.contact-list{display:flex;flex-direction:column;gap:10px}
+.contact-item{
+display:flex;
+align-items:center;
+gap:10px;
+text-decoration:none;
+color:var(--text);
+font-size:15px;
+padding:10px 12px;
+border-radius:10px;
+background:var(--item);
+transition:background .2s;
+}
+.contact-item:hover{background:var(--border)}
+.ltr{direction:ltr;text-align:right;unicode-bidi:embed}
+
+footer{
+text-align:center;
+color:var(--muted);
+font-size:13px;
+margin-top:40px;
+padding-top:20px;
+border-top:1px dashed var(--border);
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+section:nth-child(2){animation-delay:.1s}
+section:nth-child(3){animation-delay:.2s}
+section:nth-child(4){animation-delay:.3s}
+section:nth-child(5){animation-delay:.4s}
+
+@media (min-width:600px){
+.projects{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="topbar">
+<div class="logo">حافظ</div>
+<button class="theme-btn" onclick="toggleTheme()">🌙 حالت شب</button>
+</div>
+
+<div class="hero">
+<img class="hero-photo" src="photo.jpg" alt="عکس حافظ" onerror="this.style.display='none'">
+<div class="hero-text">
+<h1>حافظ</h1>
+<p class="subtitle">برنامه‌نویس وب و بازی‌ساز | دانش‌آموز رشته شبکه و نرم‌افزار</p>
+<div class="hero-btns">
+<a class="btn btn-primary" href="#projects">دیدن پروژه‌ها</a>
+<a class="btn btn-outline" href="#contact">تماس</a>
+</div>
+</div>
+</div>
+
+<section>
+<h2>👋 درباره من</h2>
+<div class="card">
+<p class="about-text">
+سلام! من حافظ هستم، دانش‌آموز پایه دهم رشته شبکه و نرم‌افزار.
+عاشق ساختن چیزهای واقعی با کد هستم؛ از وب‌سایت تا بازی و اپلیکیشن.
+یادگیری برنامه‌نویسی را با پایتون شروع کردم و الان HTML، CSS و JavaScript
+را به‌صورت عملی روی پروژه‌های واقعی تمرین می‌کنم.
+</p>
+</div>
+</section>
+
+<section>
+<h2>⚡ مهارت‌ها</h2>
+<div class="card">
+<div class="skill">
+<div class="skill-head">
+<span class="skill-name">HTML</span>
+<span class="skill-percent">۸۰٪</span>
+</div>
+<div class="skill-bar"><div class="skill-fill" data-w="80"></div></div>
+</div>
+<div class="skill">
+<div class="skill-head">
+<span class="skill-name">CSS</span>
+<span class="skill-percent">۶۰٪</span>
+</div>
+<div class="skill-bar"><div class="skill-fill" data-w="60"></div></div>
+</div>
+<div class="skill">
+<div class="skill-head">
+<span class="skill-name">JavaScript</span>
+<span class="skill-percent">۵۰٪</span>
+</div>
+<div class="skill-bar"><div class="skill-fill" data-w="50"></div></div>
+</div>
+<div class="skill">
+<div class="skill-head">
+<span class="skill-name">Python</span>
+<span class="skill-percent">۴۰٪</span>
+</div>
+<div class="skill-bar"><div class="skill-fill" data-w="40"></div></div>
+</div>
+</div>
+</section>
+
+<section id="projects">
+<h2>🚀 پروژه‌های من</h2>
+<div class="projects">
+<a class="project" href="https://hafez190.github.io/hafez-games/xoro/" target="_blank">
+<div class="project-icon">❌⭕</div>
+<div class="project-info">
+<div class="project-title">بازی دوز</div>
+<div class="project-desc">بازی دوز با هوش مصنوعی، حالت تورنمنت و صدا</div>
+</div>
+<div class="project-arrow">←</div>
+</a>
+<a class="project" href="https://hafez190.github.io/hafez-games/training/" target="_blank">
+<div class="project-icon">⚽</div>
+<div class="project-info">
+<div class="project-title">اپ تمرین فوتبال</div>
+<div class="project-desc">برنامه تمرینی هفتگی، تایمر و محاسبه BMI</div>
+</div>
+<div class="project-arrow">←</div>
+</a>
+<a class="project" href="https://hafez190.github.io/hafez-games/tasks/" target="_blank">
+<div class="project-icon">📋</div>
+<div class="project-info">
+<div class="project-title">کارهای من</div>
+<div class="project-desc">مدیریت کارهای روزانه، هفتگی و ماهانه</div>
+</div>
+<div class="project-arrow">←</div>
+</a>
+<a class="project" href="https://github.com/Hafez190" target="_blank">
+<div class="project-icon">💻</div>
+<div class="project-info">
+<div class="project-title">گیت‌هاب من</div>
+<div class="project-desc">کدهای پروژه‌ها و فعالیت‌های من</div>
+</div>
+<div class="project-arrow">←</div>
+</a>
+</div>
+</section>
+
+<section id="contact">
+<h2>📬 تماس</h2>
+<div class="card">
+<div class="contact-list">
+<a class="contact-item" href="tel:09918257803">
+<span>📞</span>
+<span class="ltr">0991 825 7803</span>
+</a>
+<a class="contact-item" href="https://github.com/Hafez190" target="_blank">
+<span>💻</span>
+<span class="ltr">github.com/Hafez190</span>
+</a>
+<a class="contact-item" href="https://hafez190.github.io/hafez-games/" target="_blank">
+<span>🌐</span>
+<span class="ltr">hafez190.github.io/hafez-games</span>
+</a>
+</div>
+</div>
+</section>
+
+<footer>
+ساخته شده با ❤️ و کد توسط حافظ — ۱۴۰۴
+</footer>
+
+</div>
+
+<script>
+function toggleTheme(){
+document.body.classList.toggle("light");
+var isLight = document.body.classList.contains("light");
+localStorage.setItem("hafezTheme", isLight ? "light" : "dark");
+var btn = document.querySelector(".theme-btn");
+btn.innerText = isLight ? "☀️ حالت روز" : "🌙 حالت شب";
+}
+
+window.addEventListener("load", function(){
+if(localStorage.getItem("hafezTheme") === "light"){
+document.body.classList.add("light");
+document.querySelector(".theme-btn").innerText = "☀️ حالت روز";
+}
+setTimeout(function(){
+var fills = document.querySelectorAll(".skill-fill");
+for(var i=0; i<fills.length; i++){
+fills[i].style.width = fills[i].getAttribute("data-w") + "%";
+}
+}, 300);
+});
+</script>
+</body>
+</html>
