@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>بازی دوز حافظ ❌⭕</title>
+<style>
+:root {
+--bg: #1a1a2e;
+--text: #ffffff;
+--card: #16213e;
+--cell: #0f3460;
+--cell-hover: #1a1a2e;
+--accent: #e94560;
+--green: #4ecca3;
+}
+body.light-mode {
+--bg: #f0f0f0;
+--text: #1a1a2e;
+--card: #ffffff;
+--cell: #e0e0e0;
+--cell-hover: #cfcfcf;
+--accent: #c0354b;
+--green: #2e8b57;
+}
+body {
+background-color: var(--bg);
+color: var(--text);
+font-family: Tahoma;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+min-height: 100vh;
+margin: 0;
+direction: rtl;
+transition: background-color 0.3s, color 0.3s;
+}
+h1 { color: var(--accent); text-shadow: 0 0 10px rgba(233,69,96,0.5); }
+
+.top-btn {
+position: fixed;
+top: 15px;
+padding: 8px 14px;
+background-color: var(--card);
+color: var(--text);
+border: 2px solid var(--accent);
+border-radius: 10px;
+cursor: pointer;
+font-family: Tahoma;
+font-weight: bold;
+z-index: 100;
+}
+#theme-btn { left: 15px; }
+#sound-btn { right: 15px; }
+
+.hidden { display: none !important; }
+.screen { display: flex; flex-direction: column; align-items: center; }
+
+input, select {
+padding: 10px;
+margin: 6px;
+border-radius: 8px;
+border: 2px solid var(--accent);
+font-family: Tahoma;
+font-size: 16px;
+text-align: center;
+width: 240px;
+background: var(--card);
+color: var(--text);
+}
+.hint { font-size: 13px; opacity: 0.75; margin-top: 5px; }
+
+.btn-main {
+padding: 14px 24px;
+margin: 8px;
+background-color: var(--green);
+color: var(--bg);
+border: none;
+border-radius: 10px;
+font-size: 18px;
+font-family: Tahoma;
+font-weight: bold;
+cursor: pointer;
+transition: 0.2s;
+width: 260px;
+}
+.btn-main:hover { opacity: 0.85; transform: scale(1.02); }
+
+.btn-secondary {
+padding: 10px 20px;
+margin: 5px;
+background-color: var(--accent);
+color: white;
+border: none;
+border-radius: 8px;
+font-size: 15px;
+font-family: Tahoma;
+font-weight: bold;
+cursor: pointer;
+}
+.btn-secondary:hover { opacity: 0.85; }
+
+.diff-btn {
+padding: 16px 24px;
+margin: 8px;
+border: none;
+border-radius: 12px;
+font-size: 18px;
+font-family: Tahoma;
+font-weight: bold;
+cursor: pointer;
+transition: 0.2s;
+width: 260px;
+color: white;
+}
+.diff-btn:hover { transform: scale(1.05); }
+.diff-easy { background-color: #27ae60; }
+.diff-medium { background-color: #f39c12; }
+.diff-hard { background-color: #e74c3c; }
+
+#scoreboard { display: flex; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; justify-content: center; }
+.score-card {
+background-color: var(--card);
+padding: 10px 14px;
+border-radius: 10px;
+font-weight: bold;
+border: 2px solid var(--green);
+font-size: 14px;
+}
+#tournament-label { font-size: 13px; opacity: 0.8; margin-bottom: 8px; }
+
+#status {
+font-size: 18px;
+font-weight: bold;
+margin-bottom: 6px;
+color: var(--green);
+min-height: 25px;
+}
+#turn-timer { font-size: 15px; margin-bottom: 10px; color: var(--accent); font-weight: bold; }
+
+.board {
+display: grid;
+grid-template-columns: repeat(3, 100px);
+grid-template-rows: repeat(3, 100px);
+gap: 10px;
+background-color: var(--card);
+padding: 15px;
+border-radius: 15px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.cell {
+background-color: var(--cell);
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 60px;
+font-weight: bold;
+cursor: pointer;
+transition: background-color 0.2s, transform 0.1s;
+user-select: none;
+}
+.cell:hover { background-color: var(--cell-hover); transform: scale(1.05); }
+
+@keyframes pop {
+0% { transform: scale(0); opacity: 0; }
+70% { transform: scale(1.25); }
+100% { transform: scale(1); opacity: 1; }
+}
+.cell.pop { animation: pop 0.3s ease; }
+
+@keyframes pulse {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.1); }
+}
+.win-cell {
+background-color: var(--green) !important;
+color: #1a1a2e !important;
+animation: pulse 0.9s infinite;
+}
+
+.game-buttons { margin-top: 20px; }
+
+#confetti-layer {
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+pointer-events: none;
+overflow: hidden;
+z-index: 999;
+}
+.confetti-piece {
+position: absolute;
+top: -50px;
+animation-name: fall;
+animation-timing-function: linear;
+animation-fill-mode: forwards;
+}
+@keyframes fall {
+0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+100% { transform: translateY(110vh) rotate(360deg); opacity: 0.7; }
+}
+
+#history-list { max-height: 350px; overflow-y: auto; width: 90%; max-width: 500px; margin-top: 15px; }
+.history-item {
+background-color: var(--card);
+padding: 12px;
+margin-bottom: 8px;
+border-radius: 10px;
+border-right: 4px solid var(--green);
+font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<button id="theme-btn" class="top-btn" onclick="toggleTheme()">تغییر تم (Theme) ☀️🌙</button>
+<button id="sound-btn" class="top-btn" onclick="toggleSound()">🔊</button>
+
+<!-- صفحه ۱: منوی اصلی -->
+<div id="menu-screen" class="screen">
+<h1>بازی دوز ❌⭕</h1>
+<p>حالت بازی را انتخاب کن:</p>
+<button class="btn-main" onclick="openDifficultyScreen()">بازی با ربات (Robot) 🤖</button>
+<button class="btn-main" onclick="openNameScreen('friend')">بازی با دوست (Friend) 👥</button>
+<button class="btn-secondary" onclick="openStatsScreen()" style="margin-top: 12px; width: 260px; padding: 12px;">آمار و تاریخچه (Stats) 📊</button>
+</div>
+
+<!-- صفحه ۲: انتخاب سطح سختی -->
+<div id="difficulty-screen" class="screen hidden">
+<h1>سطح سختی ربات 🎚️</h1>
+<button class="diff-btn diff-easy" onclick="selectDifficulty('easy')">آسان (Easy) 🟢</button>
+<button class="diff-btn diff-medium" onclick="selectDifficulty('medium')">متوسط (Medium) 🟠</button>
+<button class="diff-btn diff-hard" onclick="selectDifficulty('hard')">سخت (Hard) 🔴</button>
+<button class="btn-secondary" onclick="showScreen('menu-screen')" style="margin-top: 15px;">بازگشت به منو (Back) 🔙</button>
+</div>
+
+<!-- صفحه ۳: وارد کردن اسم‌ها و آواتار -->
+<div id="name-screen" class="screen hidden">
+<h1 id="name-title">ورود نام بازیکنان</h1>
+
+<input id="x-name" list="players-list" placeholder="نام بازیکن اول (X)">
+<select id="x-avatar">
+<option value="🦁">🦁 شیر</option>
+<option value="🦅">🦅 عقاب</option>
+<option value="🐯">🐯 ببر</option>
+<option value="🐉">🐉 اژدها</option>
+<option value="🚀">🚀 موشک</option>
+<option value="⚽">⚽ فوتبال</option>
+<option value="👑">👑 شاه</option>
+<option value="🔥">🔥 آتش</option>
+</select>
+
+<input id="o-name" list="players-list" placeholder="نام بازیکن دوم (O)">
+<select id="o-avatar" class="hidden">
+<option value="🦁">🦁 شیر</option>
+<option value="🦅">🦅 عقاب</option>
+<option value="🐯">🐯 ببر</option>
+<option value="🐉">🐉 اژدها</option>
+<option value="🚀">🚀 موشک</option>
+<option value="⚽">⚽ فوتبال</option>
+<option value="👑">👑 شاه</option>
+<option value="🔥">🔥 آتش</option>
+</select>
+
+<datalist id="players-list"></datalist>
+
+<select id="bestof">
+<option value="1">تک بازی (Best of 1)</option>
+<option value="3">بهترین از ۳ (Best of 3)</option>
+<option value="5" selected>بهترین از ۵ (Best of 5)</option>
+<option value="7">بهترین از ۷ (Best of 7)</option>
+</select>
+
+<p class="hint">اسم جدید بنویس یا از لیست قبلی انتخاب کن.</p>
+
+<button class="btn-main" onclick="confirmNames()" style="margin-top: 10px;">شروع بازی (Start) 🚀</button>
+<button class="btn-secondary" onclick="showScreen('menu-screen')">بازگشت به منو (Back) 🔙</button>
+</div>
+
+<!-- صفحه ۴: بازی -->
+<div id="game-screen" class="screen hidden">
+<div id="scoreboard">
+<div class="score-card" id="score-x">X</div>
+<div class="score-card" id="score-o">O</div>
+</div>
+<div id="tournament-label"></div>
+<div id="status">نوبت بازیکن X</div>
+<div id="turn-timer">⏱ 15 ثانیه</div>
+
+<div class="board">
+<div class="cell" onclick="handleClick(0)"></div>
+<div class="cell" onclick="handleClick(1)"></div>
+<div class="cell" onclick="handleClick(2)"></div>
+<div class="cell" onclick="handleClick(3)"></div>
+<div class="cell" onclick="handleClick(4)"></div>
+<div class="cell" onclick="handleClick(5)"></div>
+<div class="cell" onclick="handleClick(6)"></div>
+<div class="cell" onclick="handleClick(7)"></div>
+<div class="cell" onclick="handleClick(8)"></div>
+</div>
+
+<div class="game-buttons">
+<button class="btn-secondary" onclick="resetGame()">شروع مجدد (New Round) 🔄</button>
+<button class="btn-secondary" onclick="resetTournament()">ریست تورنمنت (Reset Tournament) 🏆</button>
+<button class="btn-secondary" onclick="backToMenu()">بازگشت به منو (Menu) 🏠</button>
+</div>
+</div>
+
+<!-- صفحه ۵: آمار -->
+<div id="stats-screen" class="screen hidden">
+<h1>آمار و تاریخچه 📊</h1>
+<div id="history-list"></div>
+<div class="game-buttons">
+<button class="btn-secondary" onclick="clearHistory()">پاک کردن تاریخچه (Clear) 🗑️</button>
+<button class="btn-secondary" onclick="showScreen('menu-screen')">بازگشت به منو (Back) 🔙</button>
+</div>
+</div>
+
+<div id="confetti-layer"></div>
+
+<script>
+// =====================
+// متغیرهای اصلی
+// =====================
+let mode = "friend";
+let robotDifficulty = "hard";
+let playerXName = "بازیکن X";
+let playerOName = "بازیکن O";
+let xAvatar = "🦁";
+let oAvatar = "🦅";
+let bestOf = 5;
+let neededWins = 3;
+let xRoundWins = 0;
+let oRoundWins = 0;
+let tournamentFinished = false;
+
+let currentPlayer = "X";
+let gameActive = false;
+let gameState = ["", "", "", "", "", "", "", "", ""];
+
+let turnInterval = null;
+let turnTimeLeft = 15;
+
+let soundOn = true;
+let audioCtx = null;
+
+const winningConditions = [
+[0, 1, 2], [3, 4, 5], [6, 7, 8],
+[0, 3, 6], [1, 4, 7], [2, 5, 8],
+[0, 4, 8], [2, 4, 6]
+];
+
+// =====================
+// صدا (Web Audio API)
+// =====================
+function getCtx() {
+if (!audioCtx) {
+audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+return audioCtx;
+}
+
+function tone(freq, start, dur, type, vol) {
+if (!soundOn) return;
+try {
+let ctx = getCtx();
+let osc = ctx.createOscillator();
+let gain = ctx.createGain();
+osc.type = type || "sine";
+osc.frequency.value = freq;
+osc.connect(gain);
+gain.connect(ctx.destination);
+let t = ctx.currentTime + (start || 0);
+gain.gain.setValueAtTime(vol || 0.08, t);
+gain.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.15));
+osc.start(t);
+osc.stop(t + (dur || 0.15));
+} catch (e) {}
+}
+
+function sfxClick() { tone(320, 0, 0.06, "sine", 0.05); }
+function sfxMove(player) {
+if (player === "X") { tone(440, 0, 0.12, "square", 0.06); }
+else { tone(660, 0, 0.12, "square", 0.06); }
+}
+function sfxWin() {
+tone(523, 0, 0.15, "triangle", 0.1);
+tone(659, 0.15, 0.15, "triangle", 0.1);
+tone(784, 0.3, 0.3, "triangle", 0.12);
+}
+function sfxDraw() { tone(220, 0, 0.3, "sine", 0.08); }
+function sfxChampion() {
+let notes = [523, 659, 784, 1046, 1318];
+for (let i = 0; i < notes.length; i++) {
+tone(notes[i], i * 0.15, 0.25, "triangle", 0.12);
+}
+}
+
+function toggleSound() {
+soundOn = !soundOn;
+document.getElementById("sound-btn").innerText = soundOn ? "🔊" : "🔇";
+if (soundOn) sfxClick();
+}
+
+// =====================
+// مدیریت صفحه‌ها
+// =====================
+function showScreen(screenId) {
+let ids = ["menu-screen", "difficulty-screen", "name-screen", "game-screen", "stats-screen"];
+for (let i = 0; i < ids.length; i++) {
+document.getElementById(ids[i]).classList.add("hidden");
+}
+document.getElementById(screenId).classList.remove("hidden");
+}
+
+function toggleTheme() {
+document.body.classList.toggle("light-mode");
+if (document.body.classList.contains("light-mode")) {
+localStorage.setItem("ticTheme", "light");
+} else {
+localStorage.setItem("ticTheme", "dark");
+}
+sfxClick();
+}
+
+// =====================
+// لیست اسم‌های قبلی
+// =====================
+function getSavedPlayers() {
+let saved = localStorage.getItem("ticPlayersList");
+if (saved) return JSON.parse(saved);
+return [];
+}
+
+function savePlayerName(name) {
+if (!name || name.trim() === "") return;
+let list = getSavedPlayers();
+if (!list.includes(name)) {
+list.push(name);
+localStorage.setItem("ticPlayersList", JSON.stringify(list));
+}
+fillDatalist();
+}
+
+function fillDatalist() {
+let list = getSavedPlayers();
+let dl = document.getElementById("players-list");
+dl.innerHTML = "";
+for (let i = 0; i < list.length; i++) {
+let opt = document.createElement("option");
+opt.value = list[i];
+dl.appendChild(opt);
+}
+}
+
+// =====================
+// انتخاب سختی و اسم‌ها
+// =====================
+function openDifficultyScreen() {
+mode = "robot";
+sfxClick();
+showScreen("difficulty-screen");
+}
+
+function selectDifficulty(diff) {
+robotDifficulty = diff;
+sfxClick();
+openNameScreen("robot");
+}
+
+function openNameScreen(chosenMode) {
+mode = chosenMode;
+fillDatalist();
+sfxClick();
+
+let oInput = document.getElementById("o-name");
+let oAvatarSelect = document.getElementById("o-avatar");
+let title = document.getElementById("name-title");
+
+if (mode === "robot") {
+let diffLabel = robotDifficulty === "easy" ? "آسان" : (robotDifficulty === "medium" ? "متوسط" : "سخت");
+title.innerText = "بازی با ربات (" + diffLabel + ")";
+oInput.classList.add("hidden");
+oAvatarSelect.classList.add("hidden");
+} else {
+title.innerText = "بازی با دوست 👥";
+oInput.classList.remove("hidden");
+oAvatarSelect.classList.remove("hidden");
+}
+
+document.getElementById("x-name").value = localStorage.getItem("ticLastX") || "";
+if (mode === "friend") {
+document.getElementById("o-name").value = localStorage.getItem("ticLastO") || "";
+} else {
+document.getElementById("o-name").value = "";
+}
+
+showScreen("name-screen");
+}
+
+function confirmNames() {
+let xVal = document.getElementById("x-name").value.trim();
+let oVal = document.getElementById("o-name").value.trim();
+
+if (xVal === "") { alert("لطفاً اسم بازیکن اول (X) را وارد کن!"); return; }
+
+if (mode === "robot") {
+let diffLabel = robotDifficulty === "easy" ? "آسان" : (robotDifficulty === "medium" ? "متوسط" : "سخت");
+oVal = "ربات " + diffLabel;
+oAvatar = "🤖";
+} else {
+if (oVal === "") { alert("لطفاً اسم بازیکن دوم (O) را وارد کن!"); return; }
+oAvatar = document.getElementById("o-avatar").value;
+}
+
+xAvatar = document.getElementById("x-avatar").value;
+playerXName = xVal;
+playerOName = oVal;
+
+bestOf = parseInt(document.getElementById("bestof").value);
+neededWins = Math.ceil(bestOf / 2);
+xRoundWins = 0;
+oRoundWins = 0;
+tournamentFinished = false;
+
+savePlayerName(xVal);
+if (mode === "friend") savePlayerName(oVal);
+localStorage.setItem("ticLastX", xVal);
+if (mode === "friend") localStorage.setItem("ticLastO", oVal);
+
+sfxClick();
+showScreen("game-screen");
+resetGame();
+}
+
+// =====================
+// رکوردهای دو نفره
+// =====================
+function getMatchKey() {
+let a = playerXName.trim();
+let b = playerOName.trim();
+if (a > b) { let tmp = a; a = b; b = tmp; }
+return "ticRecord_" + a + "vs" + b;
+}
+
+function loadRecord() {
+let saved = localStorage.getItem(getMatchKey());
+if (saved) return JSON.parse(saved);
+return {};
+}
+
+function addWin(name) {
+let rec = loadRecord();
+rec[name] = (rec[name] || 0) + 1;
+localStorage.setItem(getMatchKey(), JSON.stringify(rec));
+updateScoreboard();
+}
+
+function updateScoreboard() {
+let rec = loadRecord();
+let xWins = rec[playerXName] || 0;
+let oWins = rec[playerOName] || 0;
+
+document.getElementById("score-x").innerText =
+xAvatar + " " + playerXName + " (X) | تورنمنت: " + xRoundWins + " | کل: " + xWins;
+document.getElementById("score-o").innerText =
+oAvatar + " " + playerOName + " (O) | تورنمنت: " + oRoundWins + " | کل: " + oWins;
+
+document.getElementById("tournament-label").innerText =
+"تورنمنت: بهترین از " + bestOf + " (نیاز به " + neededWins + " برد)";
+}
+
+// =====================
+// تایمر نوبت
+// =====================
+function updateTimerText() {
+document.getElementById("turn-timer").innerText = "⏱ " + turnTimeLeft + " ثانیه";
+}
+
+function resetTurnTimer() {
+clearInterval(turnInterval);
+turnTimeLeft = 15;
+updateTimerText();
+if (mode === "friend" && gameActive) {
+turnInterval = setInterval(tickTimer, 1000);
+}
+}
+
+function tickTimer() {
+turnTimeLeft--;
+updateTimerText();
+if (turnTimeLeft <= 0) {
+clearInterval(turnInterval);
+onTimeout();
+}
+}
+
+function onTimeout() {
+sfxDraw();
+if (currentPlayer === "X") { currentPlayer = "O"; } else { currentPlayer = "X"; }
+updateStatus();
+}
+
+// =====================
+// بازی
+// =====================
+function handleClick(index) {
+if (!gameActive) return;
+if (mode === "robot" && currentPlayer === "O") return;
+if (gameState[index] !== "") return;
+
+sfxClick();
+makeMove(index, currentPlayer);
+
+if (gameActive && mode === "robot" && currentPlayer === "O") {
+document.getElementById("status").innerText = "ربات داره فکر می‌کنه... 🤖";
+setTimeout(robotMove, 500);
+}
+}
+
+function makeMove(index, player) {
+gameState[index] = player;
+let cells = document.querySelectorAll(".cell");
+let cell = cells[index];
+cell.innerText = player;
+cell.style.color = player === "X" ? "#e94560" : "#4ecca3";
+cell.classList.add("pop");
+setTimeout(function() { cell.classList.remove("pop"); }, 320);
+sfxMove(player);
+checkResult();
+}
+
+function checkResult() {
+let roundWon = false;
+let winPattern = null;
+
+for (let i = 0; i < winningConditions.length; i++) {
+let w = winningConditions[i];
+if (gameState[w[0]] && gameState[w[0]] === gameState[w[1]] && gameState[w[0]] === gameState[w[2]]) {
+roundWon = true;
+winPattern = w;
+break;
+}
+}
+
+if (roundWon) {
+gameActive = false;
+clearInterval(turnInterval);
+document.getElementById("turn-timer").innerText = "—";
+
+let cells = document.querySelectorAll(".cell");
+for (let k = 0; k < 3; k++) {
+cells[winPattern[k]].classList.add("win-cell");
+}
+
+let winnerName = currentPlayer === "X" ? playerXName : playerOName;
+let winnerAvatar = currentPlayer === "X" ? xAvatar : oAvatar;
+
+if (currentPlayer === "X") xRoundWins++; else oRoundWins++;
+
+addWin(winnerName);
+saveHistory(playerXName, playerOName, winnerName, false);
+updateScoreboard();
+sfxWin();
+launchConfetti(40);
+
+// بررسی قهرمان تورنمنت
+if (xRoundWins >= neededWins || oRoundWins >= neededWins) {
+tournamentFinished = true;
+document.getElementById("status").innerText = "🏆 قهرمان تورنمنت: " + winnerAvatar + " " + winnerName;
+setTimeout(function() { launchConfetti(90); sfxChampion(); }, 500);
+setTimeout(function() { alert("🏆 قهرمان تورنمنت شد: " + winnerName + "!"); }, 800);
+} else {
+document.getElementById("status").innerText = "🎉 برنده این دور: " + winnerAvatar + " " + winnerName + " (" + currentPlayer + ")";
+setTimeout(function() { alert("🎉 برنده شد: " + winnerName + "!"); }, 300);
+}
+return;
+}
+
+if (!gameState.includes("")) {
+gameActive = false;
+clearInterval(turnInterval);
+document.getElementById("turn-timer").innerText = "—";
+document.getElementById("status").innerText = "🤝 بازی مساوی شد!";
+saveHistory(playerXName, playerOName, null, true);
+sfxDraw();
+return;
+}
+
+if (currentPlayer === "X") currentPlayer = "O"; else currentPlayer = "X";
+updateStatus();
+}
+
+function updateStatus() {
+if (!gameActive) return;
+if (mode === "robot" && currentPlayer === "O") {
+document.getElementById("status").innerText = "ربات داره فکر می‌کنه... 🤖";
+} else {
+let name = currentPlayer === "X" ? playerXName : playerOName;
+let av = currentPlayer === "X" ? xAvatar : oAvatar;
+document.getElementById("status").innerText = "نوبت: " + av + " " + name + " (" + currentPlayer + ")";
+}
+resetTurnTimer();
+}
+
+// =====================
+// هوش مصنوعی ربات
+// =====================
+function robotMove() {
+if (!gameActive || currentPlayer !== "O") return;
+
+let index = -1;
+if (robotDifficulty === "easy") {
+index = randomEmptyCell();
+} else if (robotDifficulty === "medium") {
+if (Math.random() < 0.5) index = findBestMove();
+else index = randomEmptyCell();
+} else {
+index = findBestMove();
+}
+
+if (index !== -1) makeMove(index, "O");
+}
+
+function randomEmptyCell() {
+let empty = [];
+for (let i = 0; i < 9; i++) {
+if (gameState[i] === "") empty.push(i);
+}
+if (empty.length === 0) return -1;
+return empty[Math.floor(Math.random() * empty.length)];
+}
+
+function findWinningMove(player) {
+for (let i = 0; i < winningConditions.length; i++) {
+let w = winningConditions[i];
+let countPlayer = 0;
+let emptyIndex = -1;
+for (let j = 0; j < 3; j++) {
+if (gameState[w[j]] === player) countPlayer++;
+else if (gameState[w[j]] === "") emptyIndex = w[j];
+}
+if (countPlayer === 2 && emptyIndex !== -1) return emptyIndex;
+}
+return -1;
+}
+
+function findBestMove() {
+let winMove = findWinningMove("O");
+if (winMove !== -1) return winMove;
+let blockMove = findWinningMove("X");
+if (blockMove !== -1) return blockMove;
+if (gameState[4] === "") return 4;
+return randomEmptyCell();
+}
+
+// =====================
+// کاغذرنگی
+// =====================
+function launchConfetti(count) {
+let layer = document.getElementById("confetti-layer");
+let emojis = ["🎉", "🎊", "⚽", "⭐", "✨", "🏆", "💚", "❤️", "🔥", "👑"];
+for (let i = 0; i < count; i++) {
+let span = document.createElement("span");
+span.className = "confetti-piece";
+span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+span.style.left = (Math.random() * 100) + "%";
+span.style.fontSize = (20 + Math.random() * 25) + "px";
+span.style.animationDuration = (2 + Math.random() * 2) + "s";
+span.style.animationDelay = (Math.random() * 0.8) + "s";
+layer.appendChild(span);
+}
+setTimeout(function() { layer.innerHTML = ""; }, 5000);
+}
+
+// =====================
+// تاریخچه بازی‌ها
+// =====================
+function getHistory() {
+let saved = localStorage.getItem("ticHistory");
+if (saved) return JSON.parse(saved);
+return [];
+}
+
+function saveHistory(xName, oName, winner, isDraw) {
+let list = getHistory();
+let entry = {
+time: Date.now(),
+x: xAvatar + " " + xName,
+o: oAvatar + " " + oName,
+winner: isDraw ? "مساوی" : winner,
+mode: mode === "robot" ? "ربات" : "دوست"
+};
+list.unshift(entry);
+if (list.length > 50) list.pop();
+localStorage.setItem("ticHistory", JSON.stringify(list));
+}
+
+function openStatsScreen() {
+sfxClick();
+renderHistory();
+showScreen("stats-screen");
+}
+
+function renderHistory() {
+let list = getHistory();
+let container = document.getElementById("history-list");
+container.innerHTML = "";
+
+if (list.length === 0) {
+let p = document.createElement("p");
+p.innerText = "هنوز هیچ بازی ثبت نشده!";
+container.appendChild(p);
+return;
+}
+
+for (let i = 0; i < list.length; i++) {
+let item = list[i];
+let div = document.createElement("div");
+div.className = "history-item";
+let date = new Date(item.time).toLocaleString("fa-IR");
+div.innerText = item.x + " در برابر " + item.o + " | برنده: " + item.winner + " | حالت: " + item.mode + " | " + date;
+container.appendChild(div);
+}
+}
+
+function clearHistory() {
+if (confirm("آیا می‌خواهی تاریخچه پاک شود؟")) {
+localStorage.removeItem("ticHistory");
+renderHistory();
+}
+}
+
+// =====================
+// شروع مجدد و منو
+// =====================
+function resetGame() {
+clearInterval(turnInterval);
+currentPlayer = "X";
+gameActive = true;
+gameState = ["", "", "", "", "", "", "", "", ""];
+
+if (tournamentFinished) {
+xRoundWins = 0;
+oRoundWins = 0;
+tournamentFinished = false;
+}
+
+let cells = document.querySelectorAll(".cell");
+for (let i = 0; i < cells.length; i++) {
+cells[i].innerText = "";
+cells[i].classList.remove("win-cell");
+cells[i].classList.remove("pop");
+}
+document.getElementById("confetti-layer").innerHTML = "";
+updateScoreboard();
+updateStatus();
+}
+
+function resetTournament() {
+xRoundWins = 0;
+oRoundWins = 0;
+tournamentFinished = false;
+sfxClick();
+resetGame();
+}
+
+function backToMenu() {
+gameActive = false;
+clearInterval(turnInterval);
+sfxClick();
+showScreen("menu-screen");
+}
+
+// =====================
+// بارگذاری اولیه
+// =====================
+window.onload = function() {
+if (localStorage.getItem("ticTheme") === "light") {
+document.body.classList.add("light-mode");
+}
+fillDatalist();
+updateTimerText();
+};
+</script>
+</body>
+</html>
