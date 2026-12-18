@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کارهای من</title>
+<style>
+:root{
+--bg:#101623;
+--card:#182338;
+--item:#223052;
+--accent:#4ecca3;
+--danger:#e94560;
+--text:#eaf0ff;
+--muted:#9fb0c8;
+--weekly:#f39c12;
+--monthly:#9b59b6;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Tahoma,sans-serif;
+direction:rtl;
+min-height:100vh;
+padding:16px;
+}
+.app{max-width:520px;margin:0 auto}
+.hidden{display:none!important}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:16px;
+}
+header h1{
+margin:0;
+font-size:22px;
+color:var(--accent);
+}
+.add-btn{
+background:var(--accent);
+color:#0b1220;
+border:none;
+border-radius:10px;
+padding:10px 16px;
+font-weight:bold;
+font-family:inherit;
+font-size:15px;
+cursor:pointer;
+}
+.add-btn:active{transform:scale(0.97)}
+
+.tabs{
+display:flex;
+gap:6px;
+margin-bottom:14px;
+flex-wrap:wrap;
+}
+.tab{
+background:var(--card);
+color:var(--muted);
+border:2px solid transparent;
+padding:8px 14px;
+border-radius:20px;
+cursor:pointer;
+font-family:inherit;
+font-size:14px;
+font-weight:bold;
+}
+.tab.active{
+border-color:var(--accent);
+color:var(--accent);
+}
+
+.empty{
+text-align:center;
+color:var(--muted);
+padding:40px 20px;
+line-height:2;
+white-space:pre-line;
+}
+
+.task{
+background:var(--card);
+border-radius:12px;
+padding:14px 16px;
+margin-bottom:10px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+cursor:pointer;
+transition:background 0.2s, transform 0.1s;
+border-right:4px solid var(--accent);
+}
+.task:hover{background:var(--item)}
+.task:active{transform:scale(0.99)}
+.task.weekly{border-right-color:var(--weekly)}
+.task.monthly{border-right-color:var(--monthly)}
+
+.task-info{flex:1;min-width:0}
+.task-name{
+font-size:16px;
+font-weight:bold;
+word-break:break-word;
+}
+.task-meta{
+font-size:12px;
+color:var(--muted);
+margin-top:4px;
+}
+
+.del-btn{
+background:transparent;
+color:var(--danger);
+border:2px solid var(--danger);
+border-radius:8px;
+padding:4px 10px;
+font-family:inherit;
+font-size:13px;
+cursor:pointer;
+flex-shrink:0;
+}
+.del-btn:hover{background:var(--danger);color:white}
+
+.modal-back{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.65);
+display:flex;
+align-items:center;
+justify-content:center;
+padding:16px;
+z-index:50;
+}
+.modal{
+background:var(--card);
+width:100%;
+max-width:400px;
+padding:20px;
+border-radius:16px;
+}
+.modal h2{
+margin-top:0;
+color:var(--accent);
+font-size:18px;
+text-align:center;
+}
+label{
+display:block;
+font-size:13px;
+color:var(--muted);
+margin-top:10px;
+}
+input[type="text"]{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:2px solid #2b3b5e;
+background:#0e1525;
+color:var(--text);
+font-family:inherit;
+font-size:15px;
+margin-top:6px;
+}
+input[type="text"]:focus{outline:none;border-color:var(--accent)}
+select{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:2px solid #2b3b5e;
+background:#0e1525;
+color:var(--text);
+font-family:inherit;
+font-size:15px;
+margin-top:6px;
+}
+.modal-btns{display:flex;gap:8px;margin-top:16px}
+.btn{
+flex:1;
+padding:12px;
+border:none;
+border-radius:10px;
+font-family:inherit;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+}
+.btn-primary{background:var(--accent);color:#0b1220}
+.btn-cancel{background:#2b3b5e;color:var(--text)}
+.err{
+color:var(--danger);
+font-size:13px;
+margin-top:8px;
+text-align:center;
+min-height:16px;
+}
+
+.detail-header{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:16px;
+}
+.back-btn{
+background:var(--card);
+color:var(--text);
+border:none;
+border-radius:10px;
+padding:8px 14px;
+font-family:inherit;
+font-size:15px;
+cursor:pointer;
+}
+.detail-title{
+flex:1;
+font-size:19px;
+font-weight:bold;
+color:var(--accent);
+word-break:break-word;
+}
+.detail-badge{
+display:inline-block;
+font-size:12px;
+padding:3px 10px;
+border-radius:20px;
+background:var(--item);
+color:var(--muted);
+margin-bottom:14px;
+}
+textarea{
+width:100%;
+min-height:260px;
+padding:14px;
+border-radius:12px;
+border:2px solid #2b3b5e;
+background:#0e1525;
+color:var(--text);
+font-family:inherit;
+font-size:15px;
+line-height:1.9;
+resize:vertical;
+}
+textarea:focus{outline:none;border-color:var(--accent)}
+.saved-note{
+font-size:12px;
+color:var(--muted);
+margin-top:8px;
+text-align:center;
+min-height:16px;
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- صفحه لیست -->
+<div id="list-screen">
+<header>
+<h1>📋 کارهای من</h1>
+<button class="add-btn" onclick="openAddModal()">+ افزودن</button>
+</header>
+
+<div class="tabs">
+<button class="tab active" onclick="setFilter('all', this)">همه</button>
+<button class="tab" onclick="setFilter('daily', this)">روزانه</button>
+<button class="tab" onclick="setFilter('weekly', this)">هفتگی</button>
+<button class="tab" onclick="setFilter('monthly', this)">ماهانه</button>
+</div>
+
+<div id="task-list"></div>
+</div>
+
+<!-- صفحه جزئیات -->
+<div id="detail-screen" class="hidden">
+<div class="detail-header">
+<button class="back-btn" onclick="closeDetail()">→ برگشت</button>
+<div class="detail-title" id="detail-title"></div>
+</div>
+<div class="detail-badge" id="detail-badge"></div>
+<textarea id="detail-note" placeholder="توضیحات، یادداشت‌ها، جزئیات این کار را اینجا بنویس..."></textarea>
+<div class="saved-note" id="saved-note"></div>
+</div>
+
+<!-- مودال افزودن -->
+<div id="add-modal" class="modal-back hidden">
+<div class="modal">
+<h2>➕ افزودن کار جدید</h2>
+<label>اسم کار</label>
+<input type="text" id="new-name" placeholder="مثلاً: ورزش صبحگاهی">
+<label>دوره تکرار</label>
+<select id="new-period">
+<option value="daily">روزانه</option>
+<option value="weekly">هفتگی</option>
+<option value="monthly">ماهانه</option>
+</select>
+<div class="err" id="add-err"></div>
+<div class="modal-btns">
+<button class="btn btn-primary" onclick="addTask()">افزودن</button>
+<button class="btn btn-cancel" onclick="closeAddModal()">انصراف</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+var tasks = [];
+var currentFilter = "all";
+var currentTaskId = null;
+var saveTimer = null;
+var STORAGE_KEY = "my_tasks_app_v1";
+
+function loadTasks(){
+try{
+var raw = localStorage.getItem(STORAGE_KEY);
+if(raw){ tasks = JSON.parse(raw); }
+if(!Array.isArray(tasks)){ tasks = []; }
+}catch(e){ tasks = []; }
+}
+
+function saveTasks(){
+localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
+
+function periodLabel(p){
+if(p === "daily") return "روزانه";
+if(p === "weekly") return "هفتگی";
+if(p === "monthly") return "ماهانه";
+return "";
+}
+
+function setFilter(f, el){
+currentFilter = f;
+var tabs = document.querySelectorAll(".tab");
+for(var i=0; i<tabs.length; i++){ tabs[i].classList.remove("active"); }
+el.classList.add("active");
+renderList();
+}
+
+function renderList(){
+var list = document.getElementById("task-list");
+list.innerHTML = "";
+
+var visible = [];
+for(var i=0; i<tasks.length; i++){
+if(currentFilter === "all" || tasks[i].period === currentFilter){
+visible.push(tasks[i]);
+}
+}
+
+if(visible.length === 0){
+var empty = document.createElement("div");
+empty.className = "empty";
+if(tasks.length === 0){
+empty.innerText = "هنوز کاری اضافه نکردی.\nروی دکمه «افزودن» بزن و اولین کارت را بساز.";
+}else{
+empty.innerText = "در این دسته کاری وجود ندارد.";
+}
+list.appendChild(empty);
+return;
+}
+
+for(var j=0; j<visible.length; j++){
+var t = visible[j];
+
+var card = document.createElement("div");
+card.className = "task " + t.period;
+
+var info = document.createElement("div");
+info.className = "task-info";
+
+var nameEl = document.createElement("div");
+nameEl.className = "task-name";
+nameEl.innerText = t.name;
+
+var metaEl = document.createElement("div");
+metaEl.className = "task-meta";
+var noteInfo = "";
+if(t.note && t.note.trim().length > 0){
+noteInfo = " • توضیحات دارد";
+}
+metaEl.innerText = periodLabel(t.period) + noteInfo;
+
+info.appendChild(nameEl);
+info.appendChild(metaEl);
+
+var delBtn = document.createElement("button");
+delBtn.className = "del-btn";
+delBtn.innerText = "حذف";
+(function(taskId){
+delBtn.onclick = function(ev){
+ev.stopPropagation();
+deleteTask(taskId);
+};
+})(t.id);
+
+card.appendChild(info);
+card.appendChild(delBtn);
+
+(function(taskId){
+card.onclick = function(){ openDetail(taskId); };
+})(t.id);
+
+list.appendChild(card);
+}
+}
+
+function openAddModal(){
+document.getElementById("new-name").value = "";
+document.getElementById("new-period").value = "daily";
+document.getElementById("add-err").innerText = "";
+document.getElementById("add-modal").classList.remove("hidden");
+document.getElementById("new-name").focus();
+}
+
+function closeAddModal(){
+document.getElementById("add-modal").classList.add("hidden");
+}
+
+function addTask(){
+var name = document.getElementById("new-name").value.trim();
+var period = document.getElementById("new-period").value;
+var errEl = document.getElementById("add-err");
+
+if(name.length === 0){
+errEl.innerText = "لطفاً یک اسم برای کار بنویس.";
+return;
+}
+
+var newTask = {
+id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+name: name,
+period: period,
+note: "",
+createdAt: Date.now()
+};
+
+tasks.unshift(newTask);
+saveTasks();
+closeAddModal();
+renderList();
+}
+
+function deleteTask(id){
+if(!confirm("این کار حذف شود؟")) return;
+tasks = tasks.filter(function(t){ return t.id !== id; });
+saveTasks();
+renderList();
+}
+
+function openDetail(id){
+var t = null;
+for(var i=0; i<tasks.length; i++){
+if(tasks[i].id === id){ t = tasks[i]; break; }
+}
+if(!t) return;
+
+currentTaskId = id;
+document.getElementById("detail-title").innerText = t.name;
+document.getElementById("detail-badge").innerText = "دوره: " + periodLabel(t.period);
+document.getElementById("detail-note").value = t.note || "";
+document.getElementById("saved-note").innerText = "";
+
+document.getElementById("list-screen").classList.add("hidden");
+document.getElementById("detail-screen").classList.remove("hidden");
+}
+
+function closeDetail(){
+if(currentTaskId){
+saveCurrentNote();
+}
+currentTaskId = null;
+document.getElementById("detail-screen").classList.add("hidden");
+document.getElementById("list-screen").classList.remove("hidden");
+renderList();
+}
+
+function saveCurrentNote(){
+if(!currentTaskId) return;
+var noteVal = document.getElementById("detail-note").value;
+for(var i=0; i<tasks.length; i++){
+if(tasks[i].id === currentTaskId){
+tasks[i].note = noteVal;
+break;
+}
+}
+saveTasks();
+var noteEl = document.getElementById("saved-note");
+noteEl.innerText = "ذخیره شد ✓";
+clearTimeout(saveTimer);
+saveTimer = setTimeout(function(){
+noteEl.innerText = "";
+}, 1500);
+}
+
+document.getElementById("detail-note").addEventListener("input", function(){
+var noteEl = document.getElementById("saved-note");
+noteEl.innerText = "در حال ذخیره...";
+clearTimeout(saveTimer);
+saveTimer = setTimeout(saveCurrentNote, 500);
+});
+
+document.getElementById("add-modal").addEventListener("click", function(ev){
+if(ev.target === this){ closeAddModal(); }
+});
+
+document.addEventListener("keydown", function(ev){
+if(ev.key === "Escape"){
+if(!document.getElementById("add-modal").classList.contains("hidden")){
+closeAddModal();
+}else if(currentTaskId){
+closeDetail();
+}
+}
+if(ev.key === "Enter" && !document.getElementById("add-modal").classList.contains("hidden")){
+addTask();
+}
+});
+
+loadTasks();
+renderList();
+</script>
+</body>
+</html>
