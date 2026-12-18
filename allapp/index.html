@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گاوصندوق رمزها</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root {
+--bg: #101623;
+--card: #182338;
+--item: #223052;
+--accent: #4ecca3;
+--danger: #e94560;
+--text: #eaf0ff;
+--muted: #9fb0c8;
+}
+• { box-sizing: border-box; }
+body {
+margin: 0; background: var(--bg); color: var(--text);
+font-family: Tahoma, sans-serif; direction: rtl;
+min-height: 100vh; display: flex; justify-content: center;
+padding: 16px;
+}
+.app { width: 100%; max-width: 480px; }
+.hidden { display: none !important; }
+h1 { font-size: 22px; text-align: center; color: var(--accent); }
+.screen { background: var(--card); padding: 20px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+input, textarea, button { font-family: inherit; font-size: 15px; }
+input {
+width: 100%; padding: 12px; margin: 8px 0; border-radius: 10px;
+border: 2px solid #2b3b5e; background: #0e1525; color: var(--text);
+}
+input:focus { outline: none; border-color: var(--accent); }
+.btn {
+width: 100%; padding: 12px; border: none; border-radius: 10px;
+background: var(--accent); color: #0b1220; font-weight: bold; cursor: pointer; margin-top: 8px;
+}
+.btn.secondary { background: #2b3b5e; color: var(--text); }
+.btn.danger { background: var(--danger); color: white; }
+.btn.small { width: auto; padding: 6px 10px; font-size: 13px; margin: 0; }
+.row { display: flex; gap: 8px; align-items: center; }
+header.bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 6px; flex-wrap: wrap; }
+header.bar h1 { margin: 0; font-size: 20px; }
+.card { background: var(--item); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+.bank-name { font-size: 17px; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.bank-name .chev { color: var(--muted); font-size: 12px; }
+.details { margin-top: 10px; border-top: 1px dashed #3a4b6e; padding-top: 10px; }
+.field { display: flex; justify-content: space-between; align-items: center; margin: 8px 0; gap: 8px; }
+.field .label { color: var(--muted); font-size: 13px; }
+.field .value { direction: ltr; text-align: left; font-family: monospace; font-size: 15px; word-break: break-all; flex: 1; }
+.msg { font-size: 13px; color: var(--danger); min-height: 18px; margin-top: 6px; text-align: center; }
+.hint { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.8; }
+.modal-back {
+position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+}
+.modal { background: var(--card); width: 100%; max-width: 420px; padding: 18px; border-radius: 14px; }
+label { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- صفحه ساخت رمز اصلی (بار اول) -->
+<div id="setup-screen" class="screen hidden">
+<h1>🔐 ساخت گاوصندوق</h1>
+<p class="hint">یک «رمز اصلی» انتخاب کن. هر بار که برنامه باز شود باید همین را بزنی. این رمز را جایی امن یادداشت کن؛ اگر فراموش شود، رمزهای بانکی قابل بازیابی نیستند.</p>
+<input id="setup-pass1" type="password" placeholder="رمز اصلی (حداقل ۶ کاراکتر)">
+<input id="setup-pass2" type="password" placeholder="تکرار رمز اصلی">
+<button class="btn" onclick="setupVault()">ساخت گاوصندوق</button>
+<div class="msg" id="setup-msg"></div>
+</div>
+
+<!-- صفحه قفل -->
+<div id="lock-screen" class="screen hidden">
+<h1>🔒 قفل</h1>
+<input id="unlock-pass" type="password" placeholder="رمز اصلی را وارد کن">
+<button class="btn" onclick="unlockVault()">باز کردن</button>
+<div class="msg" id="lock-msg"></div>
+<p class="hint">اگر رمز اصلی را فراموش کردی، راهی برای بازیابی نیست.</p>
+</div>
+
+<!-- صفحه اصلی گاوصندوق -->
+<div id="vault-screen" class="hidden">
+<header class="bar">
+<h1>🏦 رمزهای بانکی</h1>
+<div class="row">
+<button class="btn small secondary" onclick="exportBackup()">پشتیبان</button>
+<button class="btn small secondary" onclick="document.getElementById('import-file').click()">بازیابی</button>
+<button class="btn small secondary" onclick="lockVault()">قفل 🔒</button>
+</div>
+</header>
+<input type="file" id="import-file" accept="application/json" class="hidden" onchange="importBackup(event)">
+<div id="vault-list"></div>
+<button class="btn" onclick="openEditor()">+ افزودن بانک جدید</button>
+<div class="hint">روی نام هر بانک بزن تا نام کاربری و رمز باز شود. دکمه کپی برای انتقال سریع است.</div>
+</div>
+
+<!-- پنجره افزودن/ویرایش -->
+<div id="editor" class="modal-back hidden">
+<div class="modal">
+<h1 id="editor-title" style="margin-top:0;">افزودن بانک</h1>
+<label>نام بانک</label>
+<input id="ed-bank" placeholder="مثلاً بانک ملت">
+<label>نام کاربری / کد کاربری</label>
+<input id="ed-user" placeholder="نام کاربری">
+<label>رمز عبور</label>
+<input id="ed-pass" placeholder="رمز عبور">
+<label>یادداشت (اختیاری)</label>
+<input id="ed-note" placeholder="مثلاً: رمز دوم / تاریخ انقضا">
+<div class="row" style="margin-top:12px;">
+<button class="btn" style="margin:0;" onclick="saveEntry()">ذخیره</button>
+<button class="btn secondary" style="margin:0;" onclick="closeEditor()">انصراف</button>
+</div>
+<div class="msg" id="ed-msg"></div>
+</div>
+</div>
+
+</div>
+
+<script>
+// ============ وضعیت ============
+let vault = []; // لیست بانک‌ها (رمزگشایی‌شده در حافظه)
+let masterKey = null; // کلید رمزنگاری
+let editingId = null;
+let lockTimer = null;
+
+const $` = (id) => document.getElementById(id);
+
+// ============ ابزارهای رمزنگاری ============
+function b64(buf) {
+return btoa(String.fromCharCode(...new Uint8Array(buf)));
+}
+function unb64(str) {
+const bin = atob(str);
+const arr = new Uint8Array(bin.length);
+for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+return arr;
+}
+
+async function deriveKey(password, salt) {
+const enc = new TextEncoder();
+const baseKey = await crypto.subtle.importKey(
+"raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]
+);
+return crypto.subtle.deriveKey(
+{ name: "PBKDF2", salt, iterations: 120000, hash: "SHA-256" },
+baseKey,
+{ name: "AES-GCM", length: 256 },
+false,
+["encrypt", "decrypt"]
+);
+}
+
+async function encryptVault(key, data) {
+const enc = new TextEncoder();
+const iv = crypto.getRandomValues(new Uint8Array(12));
+const cipher = await crypto.subtle.encrypt(
+{ name: "AES-GCM", iv }, key, enc.encode(JSON.stringify(data))
+);
+return { iv: b64(iv), cipher: b64(cipher) };
+}
+
+async function decryptVault(key, ivB64, cipherB64) {
+const dec = new TextDecoder();
+const plain = await crypto.subtle.decrypt(
+{ name: "AES-GCM", iv: unb64(ivB64) }, key, unb64(cipherB64)
+);
+return JSON.parse(dec.decode(plain));
+}
+
+async function saveVaultToStorage() {
+const { iv, cipher } = await encryptVault(masterKey, vault);
+localStorage.setItem("vault_iv", iv);
+localStorage.setItem("vault_cipher", cipher);
+}
+
+// ============ راه‌اندازی اولیه ============
+async function setupVault() {
+const p1 = $("setup-pass1").value; const p2 = $("setup-pass2").value;
+const msg = `$("setup-msg");
+if (p1.length < 6) { msg.innerText = "رمز اصلی باید حداقل ۶ کاراکتر باشد."; return; }
+if (p1 !== p2) { msg.innerText = "دو رمز یکسان نیستند."; return; }
+try {
+const salt = crypto.getRandomValues(new Uint8Array(16));
+masterKey = await deriveKey(p1, salt);
+vault = [];
+localStorage.setItem("vault_salt", b64(salt));
+await saveVaultToStorage();
+showScreen("vault-screen");
+renderVault();
+} catch (e) {
+msg.innerText = "خطا: این برنامه باید روی https باز شود.";
+}
+}
+
+// ============ ورود ============
+async function unlockVault() {
+const pass = ("lock-msg");
+try {
+const salt = unb64(localStorage.getItem("vault_salt"));
+masterKey = await deriveKey(pass, salt);
+vault = await decryptVault(
+masterKey,
+localStorage.getItem("vault_iv"),
+localStorage.getItem("vault_cipher")
+);
+$`("unlock-pass").value = "";
+msg.innerText = "";
+showScreen("vault-screen");
+renderVault();
+} catch (e) {
+msg.innerText = "رمز اصلی اشتباه است.";
+}
+}
+
+// ============ قفل کردن ============
+function lockVault() {
+masterKey = null;
+vault = [];
+`$("vault-list").innerHTML = "";
+clearTimeout(lockTimer);
+showScreen("lock-screen");
+}
+
+function startAutoLock() {
+clearTimeout(lockTimer);
+lockTimer = setTimeout(() => {
+if (masterKey) lockVault();
+}, 5 * 60 * 1000); // ۵ دقیقه
+}
+
+// هر لمس/کلیک تایمر قفل خودکار را تازه می‌کند
+document.addEventListener("click", () => { if (masterKey) startAutoLock(); });
+
+// ============ صفحه‌ها ============
+function showScreen(id) {
+["setup-screen", "lock-screen", "vault-screen"].forEach(s => {
+$`(s).classList.toggle("hidden", s !== id);
+});
+}
+
+// ============ نمایش لیست ============
+function renderVault() {
+const list = `$("vault-list");
+list.innerHTML = "";
+if (vault.length === 0) {
+const p = document.createElement("p");
+p.style.textAlign = "center";
+p.style.color = "#9fb0c8";
+p.innerText = "هنوز بانکی اضافه نشده است.";
+list.appendChild(p);
+return;
+}
+vault.forEach(entry => {
+const card = document.createElement("div");
+card.className = "card";
+
+const nameRow = document.createElement("div");
+nameRow.className = "bank-name";
+nameRow.innerHTML = <span&gt;${escapeHtml(entry.bank)}</span><span class="chev">باز کردن ▾</span>`;
+
+const details = document.createElement("div");
+details.className = "details hidden";
+
+details.innerHTML = &lt;div class="field"&gt; &lt;span class="label"&gt;نام کاربری&lt;/span&gt; &lt;span class="value"&gt;${escapeHtml(entry.user)}</span>
+<button class="btn small" onclick="copyField('{escapeHtml(entry.pass)}</span>
+<button class="btn small" onclick="copyField('{entry.note ? <div class="field"&gt;&lt;span class="label"&gt;یادداشت&lt;/span&gt;&lt;span class="value"&gt;${escapeHtml(entry.note)}</span></div>: ""} &lt;div class="row" style="margin-top:10px; justify-content:flex-end;"&gt; &lt;button class="btn small secondary" onclick="openEditor('${entry.id}')">ویرایش</button>
+<button class="btn small danger" onclick="deleteEntry('${entry.id}')"&gt;حذف&lt;/button&gt; &lt;/div&gt;;
+
+nameRow.onclick = () => {
+details.classList.toggle("hidden");
+nameRow.querySelector(".chev").innerText =
+details.classList.contains("hidden") ? "باز کردن ▾" : "بستن ▴";
+};
+
+card.appendChild(nameRow);
+card.appendChild(details);
+list.appendChild(card);
+});
+startAutoLock();
+}
+
+function escapeHtml(s) {
+return String(s).replace(/[&<>"']/g, c => ({
+"&": "&", "<": "<", ">": ">", '"': """, "'": "'"
+}[c]));
+}
+
+// ============ کپی ============
+function copyField(id, field) {
+const e = vault.find(x => x.id === id);
+if (!e) return;
+copyText(e[field]);
+}
+
+async function copyText(text) {
+try {
+await navigator.clipboard.writeText(text);
+flash("کپی شد ✅");
+} catch (e) {
+const ta = document.createElement("textarea");
+ta.value = text;
+document.body.appendChild(ta);
+ta.select();
+document.execCommand("copy");
+ta.remove();
+flash("کپی شد ✅");
+}
+}
+
+function flash(msg) {
+const d = document.createElement("div");
+d.innerText = msg;
+d.style.cssText = "position:fixed;bottom:24px;right:50%;transform:translateX(50%);background:#4ecca3;color:#0b1220;padding:8px 16px;border-radius:20px;font-weight:bold;z-index:99;";
+document.body.appendChild(d);
+setTimeout(() => d.remove(), 1500);
+}
+
+// ============ افزودن/ویرایش ============
+function openEditor(id) {
+editingId = id || null;
+$("editor").classList.remove("hidden"); if (id) { const e = vault.find(x =&gt; x.id === id); $("editor-title").innerText = "ویرایش بانک";
+$("ed-bank").value = e.bank; $("ed-user").value = e.user;
+$("ed-pass").value = e.pass; $("ed-note").value = e.note || "";
+} else {
+$("editor-title").innerText = "افزودن بانک"; $("ed-bank").value = "";
+$("ed-user").value = ""; $("ed-pass").value = "";
+$("ed-note").value = ""; } $("ed-msg").innerText = "";
+}
+
+function closeEditor() {
+`$("editor").classList.add("hidden");
+editingId = null;
+}
+
+async function saveEntry() {
+const bank = ("ed-user").value.trim();
+const pass = ("ed-note").value.trim();
+if (!bank || !user || !pass) {
+$("ed-msg").innerText = "نام بانک، نام کاربری و رمز عبور لازم است.";
+return;
+}
+if (editingId) {
+const e = vault.find(x => x.id === editingId);
+e.bank = bank; e.user = user; e.pass = pass; e.note = note;
+} else {
+vault.push({
+id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+bank, user, pass, note
+});
+}
+await saveVaultToStorage();
+closeEditor();
+renderVault();
+}
+
+async function deleteEntry(id) {
+if (!confirm("این بانک حذف شود؟")) return;
+vault = vault.filter(x => x.id !== id);
+await saveVaultToStorage();
+renderVault();
+}
+
+// ============ پشتیبان‌گیری/بازیابی ============
+function exportBackup() {
+const data = {
+salt: localStorage.getItem("vault_salt"),
+iv: localStorage.getItem("vault_iv"),
+cipher: localStorage.getItem("vault_cipher")
+};
+const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
+const a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "vault-backup.json";
+a.click();
+flash("پشتیبان ذخیره شد ✅");
+}
+
+async function importBackup(ev) {
+const file = ev.target.files[0];
+if (!file) return;
+const text = await file.text();
+try {
+const data = JSON.parse(text);
+if (!data.salt || !data.iv || !data.cipher) throw new Error();
+localStorage.setItem("vault_salt", data.salt);
+localStorage.setItem("vault_iv", data.iv);
+localStorage.setItem("vault_cipher", data.cipher);
+alert("پشتیبان بارگذاری شد. حالا رمز اصلی را وارد کن.");
+location.reload();
+} catch (e) {
+alert("فایل پشتیبان معتبر نیست.");
+}
+}
+
+// ============ شروع ============
+(function init() {
+if (!window.crypto || !crypto.subtle) {
+document.body.innerHTML = "<p style='padding:20px;color:white;font-family:Tahoma;'>این برنامه برای امنیت باید از لینک https باز شود (مثل گیت‌هاب پیجز).</p>";
+return;
+}
+if (!localStorage.getItem("vault_salt")) {
+showScreen("setup-screen");
+} else {
+showScreen("lock-screen");
+}
+})();
+</script>
+</body>
+</html>
