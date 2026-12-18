@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هواشناسی قزوین</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+:root{
+--bg:#101623; --card:#182338; --item:#223052;
+--accent:#4ecca3; --accent2:#e94560;
+--text:#eaf0ff; --muted:#9fb0c8; --border:#2b3b5e;
+}
+body.light{
+--bg:#f2f5fa; --card:#ffffff; --item:#e8edf5;
+--accent:#1f8a6f; --accent2:#c0354b;
+--text:#1a2333; --muted:#5d6b82; --border:#d5dde9;
+}
+*{box-sizing:border-box}
+body{
+margin:0; background:var(--bg); color:var(--text);
+font-family:Tahoma,sans-serif; direction:rtl;
+min-height:100vh; padding:16px;
+transition:background .3s, color .3s;
+}
+.app{max-width:700px; margin:0 auto}
+.hidden{display:none!important}
+.topbar{
+display:flex; justify-content:space-between; align-items:center;
+margin-bottom:16px;
+}
+.topbar h1{margin:0; font-size:20px; color:var(--accent)}
+.icon-btn{
+background:var(--card); color:var(--text);
+border:2px solid var(--accent); border-radius:10px;
+padding:6px 12px; cursor:pointer; font-family:inherit;
+font-size:14px; font-weight:bold;
+}
+.search-row{display:flex; gap:8px; margin-bottom:16px}
+.search-row input{
+flex:1; padding:12px; border-radius:12px;
+border:2px solid var(--border); background:#0e1525;
+color:var(--text); font-family:inherit; font-size:15px;
+}
+body.light .search-row input{background:#f9fbfe}
+.search-row input:focus{outline:none; border-color:var(--accent)}
+.search-row button{
+padding:12px 18px; border:none; border-radius:12px;
+background:var(--accent); color:#0b1220;
+font-family:inherit; font-size:14px; font-weight:bold;
+cursor:pointer;
+}
+.card{
+background:var(--card); border-radius:18px;
+padding:20px; box-shadow:0 12px 30px rgba(0,0,0,.3);
+margin-bottom:16px;
+}
+#map{height:300px; border-radius:14px; margin-bottom:16px; background:var(--item)}
+.current-weather{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap}
+.current-main{display:flex; align-items:center; gap:16px}
+.current-icon{font-size:56px; line-height:1}
+.current-temp{font-size:42px; font-weight:bold; color:var(--accent)}
+.current-desc{font-size:15px; color:var(--muted)}
+.current-city{font-size:18px; font-weight:bold; margin-bottom:4px}
+.details-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px}
+.detail-item{background:var(--item); border-radius:10px; padding:10px; text-align:center}
+.detail-label{font-size:11px; color:var(--muted); margin-bottom:4px}
+.detail-value{font-size:15px; font-weight:bold}
+.hourly-row{display:flex; gap:10px; overflow-x:auto; padding-bottom:8px; margin-top:12px}
+.hourly-card{background:var(--item); border-radius:12px; padding:10px 14px; text-align:center; min-width:70px; flex-shrink:0}
+.hourly-time{font-size:12px; color:var(--muted); margin-bottom:4px}
+.hourly-icon{font-size:22px; margin:4px 0}
+.hourly-temp{font-size:14px; font-weight:bold; color:var(--accent)}
+.daily-row{display:flex; flex-direction:column; gap:8px; margin-top:12px}
+.daily-item{
+display:flex; align-items:center; justify-content:space-between;
+background:var(--item); border-radius:10px; padding:10px 14px; font-size:14px;
+}
+.daily-day{font-weight:bold; min-width:60px}
+.daily-icon{font-size:20px}
+.daily-temps{font-weight:bold; color:var(--accent); direction:ltr}
+.daily-desc{color:var(--muted); font-size:12px}
+.layer-controls{display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap}
+.layer-btn{
+padding:8px 14px; border-radius:20px;
+border:2px solid var(--border); background:var(--card);
+color:var(--text); font-family:inherit; font-size:13px;
+font-weight:bold; cursor:pointer;
+}
+.layer-btn.active{border-color:var(--accent); color:var(--accent); background:var(--item)}
+.err{color:var(--accent2); font-size:13px; text-align:center; min-height:18px; margin-top:8px}
+@media (max-width:500px){
+.details-grid{grid-template-columns:repeat(2,1fr)}
+.current-temp{font-size:32px}
+.current-icon{font-size:42px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="topbar">
+<h1>🌤️ هواشناسی قزوین</h1>
+<button class="icon-btn" onclick="toggleTheme()">☀️🌙</button>
+</div>
+
+<div class="search-row">
+<input type="text" id="city-input" placeholder="نام شهر (مثلاً قزوین)" onkeydown="if(event.key==='Enter')searchCity()">
+<button onclick="searchCity()">🔍 جستجو</button>
+</div>
+<div class="err" id="search-err"></div>
+
+<div class="card">
+<div id="map"></div>
+<div class="layer-controls">
+<button class="layer-btn active" data-layer="temp" onclick="setLayer('temp')">🌡️ دما</button>
+<button class="layer-btn" data-layer="rain" onclick="setLayer('rain')">🌧️ باران</button>
+<button class="layer-btn" data-layer="snow" onclick="setLayer('snow')">❄️ برف</button>
+</div>
+<div class="current-weather">
+<div class="current-main">
+<div class="current-icon" id="current-icon">⏳</div>
+<div>
+<div class="current-city" id="current-city">در حال بارگذاری...</div>
+<div class="current-temp" id="current-temp">--°</div>
+<div class="current-desc" id="current-desc"></div>
+</div>
+</div>
+</div>
+<div class="details-grid" id="details-grid"></div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0; color:var(--accent);">پیش‌بینی ساعتی</h3>
+<div class="hourly-row" id="hourly-row"></div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0; color:var(--accent);">پیش‌بینی ۷ روز آینده</h3>
+<div class="daily-row" id="daily-row"></div>
+</div>
+
+</div>
+
+<script>
+const QAZVIN_COORDS = [36.2688, 50.0041];
+let currentCoords = QAZVIN_COORDS;
+let currentCity = "قزوین";
+let map, markers = [];
+let currentLayer = "temp";
+let weatherData = null;
+
+function log(msg){ console.log('[Weather] ' + msg); }
+
+function setErr(msg, isError){
+var el = document.getElementById('search-err');
+el.innerText = msg;
+el.style.color = isError ? 'var(--accent2)' : 'var(--muted)';
+}
+
+function initMap() {
+if (typeof L === 'undefined') {
+log('Leaflet NOT loaded');
+document.getElementById('map').innerHTML = '<div style="padding:30px;text-align:center;color:var(--accent2);">⚠️ نقشه بارگذاری نشد (CDN مسدود است)<br><small style="color:var(--muted);">ولی هواشناسی پایین کار می‌کنه</small></div>';
+return;
+}
+try {
+map = L.map('map').setView(currentCoords, 10);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+attribution: '© OpenStreetMap',
+maxZoom: 18
+}).addTo(map);
+log('Map OK');
+} catch(e) {
+log('Map error: ' + e.message);
+}
+}
+
+function updateMap() {
+if (!map) return;
+try {
+map.setView(currentCoords, 10);
+markers.forEach(function(m){ map.removeLayer(m); });
+markers = [];
+var marker = L.marker(currentCoords).addTo(map)
+.bindPopup('<b>' + currentCity + '</b><br>آب‌وهوای فعلی').openPopup();
+markers.push(marker);
+if (weatherData) addWeatherLayer();
+} catch(e) { log('Update map error: ' + e.message); }
+}
+
+function addWeatherLayer() {
+var temp = weatherData.current.temperature_2m;
+var rain = weatherData.current.precipitation;
+var snow = weatherData.current.snowfall;
+var color, label;
+if (currentLayer === 'temp') {
+color = temp > 30 ? '#e74c3c' : temp > 15 ? '#f39c12' : temp > 5 ? '#3498db' : '#2c3e50';
+label = 'دما: ' + temp + '°C';
+} else if (currentLayer === 'rain') {
+color = rain > 5 ? '#2980b9' : rain > 0 ? '#85c1e9' : '#7f8c8d';
+label = 'بارش: ' + rain + ' mm';
+} else {
+color = snow > 1 ? '#ecf0f1' : snow > 0 ? '#bdc3c7' : '#7f8c8d';
+label = 'برف: ' + snow + ' cm';
+}
+var circle = L.circle(currentCoords, {
+radius: 15000, color: color, fillColor: color, fillOpacity: 0.3, weight: 2
+}).addTo(map);
+circle.bindPopup(label);
+markers.push(circle);
+}
+
+async function fetchWeather(lat, lon) {
+log('Fetching ' + lat + ',' + lon);
+var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,snowfall,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum&timezone=auto&forecast_days=7';
+var res = await fetch(url);
+if (!res.ok) throw new Error('HTTP ' + res.status);
+return res.json();
+}
+
+function renderCurrent(data) {
+var c = data.current;
+document.getElementById('current-city').innerText = currentCity;
+document.getElementById('current-temp').innerText = Math.round(c.temperature_2m) + '°';
+document.getElementById('current-desc').innerText = getWeatherDescription(c.weather_code);
+document.getElementById('current-icon').innerText = getWeatherIcon(c.weather_code);
+document.getElementById('details-grid').innerHTML =
+'<div class="detail-item"><div class="detail-label">حس‌شده</div><div class="detail-value">' + Math.round(c.apparent_temperature) + '°</div></div>' +
+'<div class="detail-item"><div class="detail-label">رطوبت</div><div class="detail-value">' + c.relative_humidity_2m + '%</div></div>' +
+'<div class="detail-item"><div class="detail-label">باد</div><div class="detail-value">' + c.wind_speed_10m + ' km/h</div></div>' +
+'<div class="detail-item"><div class="detail-label">بارش</div><div class="detail-value">' + c.precipitation + ' mm</div></div>' +
+'<div class="detail-item"><div class="detail-label">برف</div><div class="detail-value">' + c.snowfall + ' cm</div></div>' +
+'<div class="detail-item"><div class="detail-label">وضعیت</div><div class="detail-value">' + getWeatherDescription(c.weather_code) + '</div></div>';
+}
+
+function renderHourly(data) {
+var row = document.getElementById('hourly-row');
+row.innerHTML = '';
+var now = new Date();
+var startIdx = data.hourly.time.findIndex(function(t){ return new Date(t) >= now; });
+if (startIdx === -1) startIdx = 0;
+var endIdx = Math.min(startIdx + 24, data.hourly.time.length);
+for (var i = startIdx; i < endIdx; i++) {
+var t = new Date(data.hourly.time[i]);
+var hour = (t.getHours() < 10 ? '0' : '') + t.getHours() + ':00';
+var temp = Math.round(data.hourly.temperature_2m[i]);
+var code = data.hourly.weather_code[i];
+var card = document.createElement('div');
+card.className = 'hourly-card';
+card.innerHTML = '<div class="hourly-time">' + hour + '</div><div class="hourly-icon">' + getWeatherIcon(code) + '</div><div class="hourly-temp">' + temp + '°</div>';
+row.appendChild(card);
+}
+}
+
+function renderDaily(data) {
+var row = document.getElementById('daily-row');
+row.innerHTML = '';
+var days = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'];
+for (var i = 0; i < data.daily.time.length; i++) {
+var d = new Date(data.daily.time[i]);
+var dayName = days[d.getDay()];
+var max = Math.round(data.daily.temperature_2m_max[i]);
+var min = Math.round(data.daily.temperature_2m_min[i]);
+var code = data.daily.weather_code[i];
+var item = document.createElement('div');
+item.className = 'daily-item';
+item.innerHTML = '<span class="daily-day">' + dayName + '</span><span class="daily-icon">' + getWeatherIcon(code) + '</span><span class="daily-desc">' + getWeatherDescription(code) + '</span><span class="daily-temps">' + max + '° / ' + min + '°</span>';
+row.appendChild(item);
+}
+}
+
+function getWeatherIcon(code) {
+var icons = {0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌧️',61:'🌧️',63:'🌧️',65:'🌧️',71:'🌨️',73:'🌨️',75:'❄️',77:'❄️',80:'🌦️',81:'🌧️',82:'🌧️',85:'🌨️',86:'❄️',95:'⛈️',96:'⛈️',99:'⛈️'};
+return icons[code] || '🌤️';
+}
+
+function getWeatherDescription(code) {
+var d = {0:'صاف',1:'اغلب صاف',2:'نیمه‌ابری',3:'ابری',45:'مه',48:'مه یخ‌زده',51:'نم‌نم باران سبک',53:'نم‌نم باران',55:'نم‌نم باران شدید',61:'باران سبک',63:'باران',65:'باران شدید',71:'برف سبک',73:'برف',75:'برف شدید',77:'دانه‌های برف',80:'رگبار سبک',81:'رگبار',82:'رگبار شدید',85:'رگبار برف',86:'رگبار برف شدید',95:'رعدوبرق',96:'رعدوبرق با تگرگ',99:'رعدوبرق شدید'};
+return d[code] || 'نامشخص';
+}
+
+async function searchCity() {
+var input = document.getElementById('city-input').value.trim();
+if (!input) return;
+setErr('در حال جستجو...', false);
+try {
+var url = 'https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(input) + '&count=1&language=fa&format=json';
+var res = await fetch(url);
+var data = await res.json();
+if (!data.results || data.results.length === 0) {
+setErr('شهری با این نام پیدا نشد', true);
+return;
+}
+var place = data.results[0];
+currentCoords = [place.latitude, place.longitude];
+currentCity = place.name;
+await loadWeather();
+} catch(e) {
+setErr('خطا در جستجو: ' + e.message, true);
+}
+}
+
+async function loadWeather() {
+setErr('در حال بارگذاری...', false);
+try {
+weatherData = await fetchWeather(currentCoords[0], currentCoords[1]);
+log('Data received OK');
+renderCurrent(weatherData);
+renderHourly(weatherData);
+renderDaily(weatherData);
+updateMap();
+setErr('', false);
+} catch(e) {
+log('Load error: ' + e.message);
+setErr('خطا در دریافت اطلاعات: ' + e.message, true);
+}
+}
+
+function setLayer(layer) {
+currentLayer = layer;
+var btns = document.querySelectorAll('.layer-btn');
+for (var i = 0; i < btns.length; i++) {
+btns[i].classList.toggle('active', btns[i].getAttribute('data-layer') === layer);
+}
+if (weatherData) updateMap();
+}
+
+function toggleTheme() {
+document.body.classList.toggle('light');
+localStorage.setItem('weatherTheme', document.body.classList.contains('light') ? 'light' : 'dark');
+}
+
+window.addEventListener('load', async function(){
+log('Page loaded');
+if (localStorage.getItem('weatherTheme') === 'light') {
+document.body.classList.add('light');
+}
+initMap();
+await loadWeather();
+});
+</script>
+</body>
+</html>
