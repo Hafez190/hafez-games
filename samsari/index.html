@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خرید لوازم خانگی دست دوم در تهران | نمونه اولیه</title>
+<meta name="description" content="نمونه اولیه‌ی صفحه‌ی خرید لوازم خانگی دست دوم در تهران. نسخه نهایی با اطلاعات واقعی کسب‌وکار شما شخصی‌سازی می‌شود.">
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+--primary: #0d6efd;
+--primary-dark: #0a58ca;
+--accent: #ff6b2b;
+--accent-dark: #e55a1f;
+--dark: #0f172a;
+--dark-2: #1e293b;
+--muted: #64748b;
+--light: #f8fafc;
+--border: #e2e8f0;
+--white: #ffffff;
+--whatsapp: #25d366;
+}
+• { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+font-family: 'Vazirmatn', Tahoma, sans-serif;
+background: var(--white);
+color: var(--dark);
+line-height: 1.9;
+overflow-x: hidden;
+direction: rtl;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* بنر نمونه */
+.demo-banner {
+background: linear-gradient(90deg, #fef3c7, #fde68a, #fef3c7);
+color: #78350f;
+text-align: center;
+padding: 10px 16px;
+font-size: 13px;
+font-weight: 700;
+border-bottom: 2px solid #f59e0b;
+position: relative;
+z-index: 101;
+}
+.demo-banner strong { color: #b45309; }
+
+/* HEADER */
+header {
+position: sticky;
+top: 0;
+z-index: 100;
+background: rgba(255, 255, 255, 0.95);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid var(--border);
+transition: box-shadow 0.3s;
+}
+header.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.header-inner {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 12px 20px;
+max-width: 1200px;
+margin: 0 auto;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--dark); }
+.logo-icon {
+width: 42px; height: 42px;
+background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+border-radius: 12px;
+display: flex; align-items: center; justify-content: center;
+font-size: 22px; color: white; font-weight: 800;
+}
+.logo-text { font-weight: 800; font-size: 18px; line-height: 1.2; }
+.logo-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+.logo-badge {
+background: #fef3c7;
+color: #b45309;
+font-size: 10px;
+padding: 2px 8px;
+border-radius: 10px;
+font-weight: 700;
+margin-right: 4px;
+vertical-align: middle;
+}
+
+nav ul { display: flex; list-style: none; gap: 24px; }
+nav a {
+text-decoration: none;
+color: var(--dark-2);
+font-weight: 500;
+font-size: 14px;
+transition: color 0.2s;
+}
+nav a:hover { color: var(--primary); }
+
+.header-cta { display: flex; align-items: center; gap: 10px; }
+.phone-btn {
+display: flex; align-items: center; gap: 8px;
+background: var(--accent); color: white;
+padding: 10px 18px; border-radius: 10px;
+text-decoration: none; font-weight: 700; font-size: 14px;
+transition: all 0.2s; direction: ltr;
+}
+.phone-btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
+.menu-toggle { display: none; background: transparent; border: none; font-size: 26px; cursor: pointer; color: var(--dark); }
+
+/* HERO */
+.hero {
+background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 50%, #0f172a 100%);
+color: white; padding: 80px 0 100px;
+position: relative; overflow: hidden;
+}
+.hero::before {
+content: '';
+position: absolute; inset: 0;
+background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.12) 0%, transparent 40%),
+radial-gradient(circle at 80% 70%, rgba(255,107,43,0.2) 0%, transparent 40%);
+pointer-events: none;
+}
+.hero-inner {
+position: relative; z-index: 2;
+max-width: 900px; margin: 0 auto;
+text-align: center; padding: 0 20px;
+}
+.hero-badge {
+display: inline-block;
+background: rgba(255,255,255,0.15);
+backdrop-filter: blur(10px);
+padding: 8px 18px; border-radius: 30px;
+font-size: 13px; font-weight: 600;
+margin-bottom: 20px;
+border: 1px solid rgba(255,255,255,0.25);
+}
+.hero h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 800; line-height: 1.4; margin-bottom: 20px; }
+.hero h1 span { color: #ffd166; }
+.hero-desc { font-size: clamp(15px, 2vw, 18px); opacity: 0.95; margin-bottom: 32px; max-width: 700px; margin-left: auto; margin-right: auto; }
+.hero-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+.btn {
+display: inline-flex; align-items: center; gap: 8px;
+padding: 14px 28px; border-radius: 12px;
+text-decoration: none; font-weight: 700; font-size: 15px;
+transition: all 0.25s; border: none; cursor: pointer; font-family: inherit;
+}
+.btn-primary { background: var(--accent); color: white; box-shadow: 0 10px 30px rgba(255,107,43,0.4); }
+.btn-primary:hover { background: var(--accent-dark); transform: translateY(-3px); box-shadow: 0 15px 40px rgba(255,107,43,0.5); }
+.btn-outline { background: rgba(255,255,255,0.1); color: white; border: 2px solid rgba(255,255,255,0.4); }
+.btn-outline:hover { background: rgba(255,255,255,0.2); border-color: white; }
+.hero-features { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; font-size: 14px; opacity: 0.95; }
+.hero-feature { display: flex; align-items: center; gap: 8px; }
+
+/* SECTION TITLES */
+section { padding: 70px 0; }
+.section-title { text-align: center; margin-bottom: 45px; }
+.section-title h2 { font-size: clamp(24px, 3.5vw, 34px); font-weight: 800; color: var(--dark); margin-bottom: 10px; }
+.section-title p { color: var(--muted); font-size: 15px; max-width: 600px; margin: 0 auto; }
+
+/* SERVICES */
+.services { background: var(--light); }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+.service-card {
+background: var(--white); padding: 24px 14px; border-radius: 16px;
+text-align: center; border: 1px solid var(--border);
+transition: all 0.3s; cursor: default;
+}
+.service-card:hover { transform: translateY(-6px); box-shadow: 0 15px 40px rgba(13, 110, 253, 0.12); border-color: var(--primary); }
+.service-icon { font-size: 40px; margin-bottom: 12px; display: block; }
+.service-name { font-size: 14px; font-weight: 700; color: var(--dark); }
+
+/* WHY US */
+.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.why-card {
+padding: 28px 22px; border-radius: 18px;
+background: var(--white); border: 1px solid var(--border);
+transition: all 0.3s; position: relative; overflow: hidden;
+}
+.why-card::before {
+content: ''; position: absolute;
+top: 0; right: 0; width: 4px; height: 100%;
+background: linear-gradient(180deg, var(--primary), var(--accent));
+transition: width 0.3s;
+}
+.why-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+.why-card:hover::before { width: 8px; }
+.why-icon {
+width: 52px; height: 52px;
+background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+border-radius: 14px;
+display: flex; align-items: center; justify-content: center;
+font-size: 26px; margin-bottom: 16px;
+}
+.why-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: var(--dark); }
+.why-desc { font-size: 14px; color: var(--muted); line-height: 1.8; }
+
+/* STEPS */
+.steps { background: var(--light); }
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+.step-card {
+background: var(--white); padding: 30px 22px; border-radius: 18px;
+text-align: center; border: 1px solid var(--border);
+position: relative; transition: all 0.3s;
+}
+.step-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+.step-number {
+width: 54px; height: 54px;
+background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+color: white; border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+font-size: 22px; font-weight: 800;
+margin: 0 auto 16px;
+box-shadow: 0 8px 20px rgba(13, 110, 253, 0.35);
+}
+.step-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--dark); }
+.step-desc { font-size: 13px; color: var(--muted); line-height: 1.8; }
+
+/* AREAS */
+.areas-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 900px; margin: 0 auto; }
+.area-chip {
+background: var(--white); border: 1.5px solid var(--border);
+padding: 8px 16px; border-radius: 30px;
+font-size: 14px; font-weight: 600; color: var(--dark-2);
+transition: all 0.2s; cursor: default;
+}
+.area-chip:hover { background: var(--primary); color: white; border-color: var(--primary); transform: translateY(-2px); }
+.areas-note { text-align: center; margin-top: 24px; font-size: 14px; color: var(--muted); }
+.areas-note strong { color: var(--primary); }
+
+/* FAQ */
+.faq { background: var(--light); }
+.faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq-item {
+background: var(--white); border-radius: 14px;
+border: 1px solid var(--border); overflow: hidden;
+transition: all 0.3s;
+}
+.faq-item.active { border-color: var(--primary); box-shadow: 0 10px 30px rgba(13, 110, 253, 0.1); }
+.faq-q {
+padding: 18px 22px; font-size: 15px; font-weight: 700;
+color: var(--dark); cursor: pointer;
+display: flex; justify-content: space-between; align-items: center;
+gap: 12px; transition: color 0.2s;
+}
+.faq-item.active .faq-q { color: var(--primary); }
+.faq-q:hover { color: var(--primary); }
+.faq-icon { font-size: 22px; font-weight: 400; transition: transform 0.3s; flex-shrink: 0; }
+.faq-item.active .faq-icon { transform: rotate(45deg); }
+.faq-a {
+max-height: 0; overflow: hidden;
+transition: max-height 0.4s ease;
+padding: 0 22px; color: var(--muted); font-size: 14px; line-height: 1.9;
+}
+.faq-item.active .faq-a { max-height: 300px; padding-bottom: 18px; }
+
+/* CTA */
+.cta-section {
+background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 60%, #0f172a 100%);
+color: white; padding: 70px 0;
+position: relative; overflow: hidden;
+}
+.cta-section::before {
+content: ''; position: absolute; inset: 0;
+background-image: radial-gradient(circle at 70% 20%, rgba(255,107,43,0.3) 0%, transparent 50%);
+pointer-events: none;
+}
+.cta-inner { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; text-align: center; padding: 0 20px; }
+.cta-inner h2 { font-size: clamp(24px, 3.5vw, 34px); font-weight: 800; margin-bottom: 14px; }
+.cta-inner p { font-size: 15px; opacity: 0.95; margin-bottom: 30px; }
+.contact-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.contact-btn {
+display: inline-flex; align-items: center; gap: 10px;
+padding: 16px 26px; border-radius: 14px;
+text-decoration: none; font-weight: 700; font-size: 16px;
+transition: all 0.25s; direction: ltr;
+}
+.contact-btn.phone { background: var(--white); color: var(--dark); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+.contact-btn.phone:hover { transform: translateY(-3px); }
+.contact-btn.whatsapp { background: var(--whatsapp); color: white; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4); }
+.contact-btn.whatsapp:hover { background: #1fb554; transform: translateY(-3px); }
+.contact-btn.disabled {
+background: rgba(255,255,255,0.15);
+color: rgba(255,255,255,0.6);
+cursor: not-allowed;
+pointer-events: none;
+border: 2px dashed rgba(255,255,255,0.3);
+}
+
+/* FOOTER */
+footer { background: var(--dark); color: #94a3b8; padding: 40px 0 24px; }
+.footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; text-align: center; }
+.footer-logo { font-size: 22px; font-weight: 800; color: white; margin-bottom: 10px; }
+.footer-desc { font-size: 13px; margin-bottom: 20px; line-height: 1.9; }
+.footer-phone { display: inline-block; color: var(--accent); font-size: 20px; font-weight: 800; text-decoration: none; margin: 10px 0 20px; direction: ltr; }
+.footer-divider { height: 1px; background: rgba(255,255,255,0.1); margin: 20px 0 16px; }
+.footer-copy { font-size: 12px; }
+.designer-credit {
+margin-top: 16px;
+padding-top: 16px;
+border-top: 1px dashed rgba(255,255,255,0.15);
+font-size: 12px;
+color: #94a3b8;
+}
+.designer-credit strong { color: var(--accent); font-size: 14px; }
+
+/* FLOATING */
+.floating { position: fixed; bottom: 20px; left: 20px; z-index: 99; display: flex; flex-direction: column; gap: 12px; }
+.float-btn {
+width: 58px; height: 58px; border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+text-decoration: none; font-size: 26px;
+box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+transition: all 0.3s;
+}
+.float-btn:hover { transform: scale(1.1); }
+.float-whatsapp { background: #94a3b8; color: white; cursor: not-allowed; }
+.float-phone { background: var(--accent); color: white; }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 860px) {
+nav ul { display: none; }
+nav.open ul {
+display: flex; flex-direction: column;
+position: absolute; top: 100%; right: 0; left: 0;
+background: white; padding: 16px 20px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+gap: 12px;
+}
+.menu-toggle { display: block; }
+.header-cta .phone-btn span { display: none; }
+.header-cta .phone-btn { padding: 10px 12px; }
+}
+@media (max-width: 500px) {
+section { padding: 50px 0; }
+.hero { padding: 60px 0 70px; }
+.services-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.service-card { padding: 18px 10px; }
+.service-icon { font-size: 32px; }
+.service-name { font-size: 13px; }
+.why-grid { grid-template-columns: 1fr; }
+.steps-grid { grid-template-columns: 1fr; }
+.floating { bottom: 16px; left: 16px; }
+.float-btn { width: 52px; height: 52px; font-size: 22px; }
+}
+</style>
+</head>
+<body>
+
+<!-- بنر نمونه -->
+<div class="demo-banner">
+⚠️ <strong>این یک نمونه اولیه است</strong> — نسخه نهایی با اطلاعات واقعی کسب‌وکار شما شخصی‌سازی می‌شود
+</div>
+
+<!-- HEADER -->
+<header id="header">
+<div class="header-inner">
+<a href="#" class="logo">
+<div class="logo-icon">ن</div>
+<div>
+<div class="logo-text">سمساری نمونه <span class="logo-badge">نمونه</span></div>
+<div class="logo-sub">خرید لوازم خانگی دست دوم</div>
+</div>
+</a>
+
+<nav id="nav">
+<ul>
+<li><a href="#services">خدمات</a></li>
+<li><a href="#why">چرا ما؟</a></li>
+<li><a href="#steps">مراحل کار</a></li>
+<li><a href="#areas">مناطق</a></li>
+<li><a href="#faq">سوالات متداول</a></li>
+<li><a href="#contact">تماس</a></li>
+</ul>
+</nav>
+
+<div class="header-cta">
+<a href="tel:09120000000" class="phone-btn">
+<span>📞</span>
+<span>۰۹۱۲ ۰۰۰ ۰۰۰۰</span>
+</a>
+<button class="menu-toggle" onclick="toggleMenu()" aria-label="منو">☰</button>
+</div>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-inner">
+<div class="hero-badge">✅ کارشناسی رایگان در محل • تسویه نقدی فوری</div>
+<h1>لوازم خانگی دست دومت رو<br><span>با بهترین قیمت</span> به ما بفروش!</h1>
+<p class="hero-desc">
+در تمام مناطق تهران، در کمتر از ۲ ساعت کارشناس ما در محل حاضر می‌شود، قیمت منصفانه اعلام می‌کند و بلافاصله پس از توافق، تسویه نقدی انجام می‌دهیم.
+</p>
+<div class="hero-buttons">
+<a href="tel:09120000000" class="btn btn-primary">📞 همین حالا تماس بگیرید</a>
+<a href="#services" class="btn btn-outline">مشاهده خدمات</a>
+</div>
+<div class="hero-features">
+<div class="hero-feature">⚡ حضور در محل زیر ۲ ساعت</div>
+<div class="hero-feature">💰 تسویه نقدی فوری</div>
+<div class="hero-feature">🚚 حمل و نقل رایگان</div>
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+<div class="container">
+<div class="section-title reveal">
+<h2>چه لوازم خانگی می‌خریم؟</h2>
+<p>تمام لوازم خانگی دست دوم، سالم یا معیوب، با هر مدل و برندی</p>
+</div>
+
+<div class="services-grid">
+<div class="service-card reveal"><span class="service-icon">❄️</span><div class="service-name">یخچال فریزر</div></div>
+<div class="service-card reveal"><span class="service-icon">🧺</span><div class="service-name">ماشین لباسشویی</div></div>
+<div class="service-card reveal"><span class="service-icon">📺</span><div class="service-name">تلویزیون</div></div>
+<div class="service-card reveal"><span class="service-icon">❄️</span><div class="service-name">کولر گازی</div></div>
+<div class="service-card reveal"><span class="service-icon">🔥</span><div class="service-name">اجاق گاز</div></div>
+<div class="service-card reveal"><span class="service-icon">📻</span><div class="service-name">مایکروویو</div></div>
+<div class="service-card reveal"><span class="service-icon">🧊</span><div class="service-name">فریزر</div></div>
+<div class="service-card reveal"><span class="service-icon">🍽️</span><div class="service-name">ماشین ظرفشویی</div></div>
+<div class="service-card reveal"><span class="service-icon">💧</span><div class="service-name">آبگرمکن</div></div>
+<div class="service-card reveal"><span class="service-icon">🧹</span><div class="service-name">جاروبرقی</div></div>
+<div class="service-card reveal"><span class="service-icon">🌀</span><div class="service-name">کولر آبی</div></div>
+<div class="service-card reveal"><span class="service-icon">🎛️</span><div class="service-name">سایر لوازم</div></div>
+</div>
+</div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+<div class="container">
+<div class="section-title reveal">
+<h2>چرا سمساری نمونه؟</h2>
+<p>ما فقط لوازم خانگی می‌خریم، تخصصی و حرفه‌ای</p>
+</div>
+
+<div class="why-grid">
+<div class="why-card reveal">
+<div class="why-icon">💵</div>
+<div class="why-title">قیمت منصفانه و رقابتی</div>
+<div class="why-desc">قیمت‌گذاری دقیق بر اساس کارشناسی حرفه‌ای و ارزش روز بازار، به دور از هر گونه کسر قیمت ناعادلانه.</div>
+</div>
+<div class="why-card reveal">
+<div class="why-icon">⚡</div>
+<div class="why-title">تسویه نقدی فوری</div>
+<div class="why-desc">پس از توافق قیمت، بلافاصله به صورت نقدی یا کارت به کارت تسویه می‌شود. بدون چک، بدون تعویق.</div>
+</div>
+<div class="why-card reveal">
+<div class="why-icon">🚚</div>
+<div class="why-title">حمل و نقل رایگان</div>
+<div class="why-desc">هزینه‌ی جابجایی و حمل لوازم خریداری شده بر عهده ماست. کارگر و خودروی حمل توسط ما تأمین می‌شود.</div>
+</div>
+<div class="why-card reveal">
+<div class="why-icon">🕐</div>
+<div class="why-title">حضور در محل زیر ۲ ساعت</div>
+<div class="why-desc">پس از تماس شما، کارشناس ما در کوتاه‌ترین زمان ممکن در محل حاضر می‌شود.</div>
+</div>
+<div class="why-card reveal">
+<div class="why-icon">🛡️</div>
+<div class="why-title">کارشناسی رایگان در محل</div>
+<div class="why-desc">برای کارشناسی و قیمت‌گذاری لوازم خانگی شما هیچ هزینه‌ای دریافت نمی‌شود.</div>
+</div>
+<div class="why-card reveal">
+<div class="why-icon">📋</div>
+<div class="why-title">بدون هیچ محدودیتی</div>
+<div class="why-desc">لوازم سالم یا معیوب، قدیمی یا نو، تک یا دسته‌ای - همه را با قیمت مناسب می‌خریم.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STEPS -->
+<section class="steps" id="steps">
+<div class="container">
+<div class="section-title reveal">
+<h2>مراحل فروش لوازم خانگی</h2>
+<p>فقط ۴ قدم ساده تا فروش با بهترین قیمت</p>
+</div>
+
+<div class="steps-grid">
+<div class="step-card reveal">
+<div class="step-number">۱</div>
+<div class="step-title">تماس بگیرید</div>
+<div class="step-desc">با شماره‌ی ما تماس گرفته و نوع لوازم خانگی و منطقه‌ی خود را اعلام کنید.</div>
+</div>
+<div class="step-card reveal">
+<div class="step-number">۲</div>
+<div class="step-title">کارشناسی در محل</div>
+<div class="step-desc">کارشناس ما در کمتر از ۲ ساعت در محل حاضر شده و لوازم را بررسی می‌کند.</div>
+</div>
+<div class="step-card reveal">
+<div class="step-number">۳</div>
+<div class="step-title">توافق قیمت</div>
+<div class="step-desc">قیمت منصفانه و شفاف اعلام می‌شود. در صورت توافق، کار ادامه پیدا می‌کند.</div>
+</div>
+<div class="step-card reveal">
+<div class="step-number">۴</div>
+<div class="step-title">تسویه و حمل</div>
+<div class="step-desc">همان لحظه تسویه نقدی انجام شده و حمل به محل ما بر عهده‌ی ماست.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- AREAS -->
+<section class="areas" id="areas">
+<div class="container">
+<div class="section-title reveal">
+<h2>مناطق تحت پوشش در تهران</h2>
+<p>در تمام مناطق ۲۲ گانه تهران در خدمت شما هستیم</p>
+</div>
+
+<div class="areas-list">
+<span class="area-chip">۱ - شمیرانات</span>
+<span class="area-chip">۲ - شمال تهران</span>
+<span class="area-chip">۳ - ونک</span>
+<span class="area-chip">۴ - پاسداران</span>
+<span class="area-chip">۵ - شهرآرا</span>
+<span class="area-chip">۶ - امیرآباد</span>
+<span class="area-chip">۷ - عباس‌آباد</span>
+<span class="area-chip">۸ - نارمک</span>
+<span class="area-chip">۹ - تهرانپارس</span>
+<span class="area-chip">۱۰ - خانی‌آباد</span>
+<span class="area-chip">۱۱ - راه‌آهن</span>
+<span class="area-chip">۱۲ - بهارستان</span>
+<span class="area-chip">۱۳ - آزادی</span>
+<span class="area-chip">۱۴ - چیتگر</span>
+<span class="area-chip">۱۵ - خاوران</span>
+<span class="area-chip">۱۶ - خزانه</span>
+<span class="area-chip">۱۷ - یافت‌آباد</span>
+<span class="area-chip">۱۸ - شهرک ولیعصر</span>
+<span class="area-chip">۱۹ - عبدل‌آباد</span>
+<span class="area-chip">۲۰ - دولت‌آباد</span>
+<span class="area-chip">۲۱ - شهرک چیتگر</span>
+<span class="area-chip">۲۲ - شهرری</span>
+</div>
+
+<p class="areas-note reveal">
+<strong>توجه:</strong> اگر منطقه‌ی شما در لیست نیست، باز هم با ما تماس بگیرید - در کوتاه‌ترین زمان در محل حاضر می‌شویم.
+</p>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+<div class="container">
+<div class="section-title reveal">
+<h2>سوالات متداول</h2>
+<p>پاسخ سوالات رایج شما درباره‌ی فروش لوازم خانگی</p>
+</div>
+
+<div class="faq-list">
+<div class="faq-item reveal">
+<div class="faq-q" onclick="toggleFaq(this)">
+<span>آیا برای کارشناسی هزینه‌ای دریافت می‌کنید؟</span>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-a">خیر، کارشناسی و بازدید در محل کاملاً رایگان است. تنها در صورت توافق و فروش لوازم، معامله انجام می‌شود.</div>
+</div>
+<div class="faq-item reveal">
+<div class="faq-q" onclick="toggleFaq(this)">
+<span>لوازم خانگی معیوب را هم می‌خرید؟</span>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-a">بله، لوازم خانگی معیوب، خراب، قدیمی یا نیاز به تعمیر را هم می‌خریم. قیمت بر اساس وضعیت دستگاه تعیین می‌شود.</div>
+</div>
+<div class="faq-item reveal">
+<div class="faq-q" onclick="toggleFaq(this)">
+<span>هزینه حمل و نقل لوازم بر عهده‌ی کیست؟</span>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-a">هزینه‌ی حمل و نقل و جابجایی لوازم خریداری شده کاملاً بر عهده‌ی ماست و هیچ مبلغی از شما دریافت نمی‌شود.</div>
+</div>
+<div class="faq-item reveal">
+<div class="faq-q" onclick="toggleFaq(this)">
+<span>تسویه به چه صورت انجام می‌شود؟</span>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-a">تسویه به صورت نقدی یا کارت به کارت و بلافاصله پس از توافق قیمت انجام می‌شود. هیچ چک یا تعویقی در کار نیست.</div>
+</div>
+<div class="faq-item reveal">
+<div class="faq-q" onclick="toggleFaq(this)">
+<span>چقدر طول می‌کشد تا در محل حاضر شوید؟</span>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-a">در کوتاه‌ترین زمان ممکن، معمولاً زیر ۲ ساعت پس از تماس، کارشناس ما در محل حاضر می‌شود.</div>
+</div>
+<div class="faq-item reveal">
+<div class="faq-q" onclick="toggleFaq(this)">
+<span>آیا لوازم خانگی نو را هم می‌خرید؟</span>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-a">بله، لوازم خانگی نو و کم‌کارکرده را هم با قیمت مناسب می‌خریم. هر نوع لوازم خانگی با هر سن و سالی.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+<div class="cta-inner">
+<h2>آماده‌ی فروش لوازم خانگی خود هستید؟</h2>
+<p>در نسخه نهایی، دکمه‌های تماس و واتساپ با شماره واقعی کسب‌وکار شما فعال می‌شود</p>
+<div class="contact-buttons">
+<a class="contact-btn phone disabled">
+<span>📞</span>
+<span>۰۹۱۲ ۰۰۰ ۰۰۰۰ (نمونه)</span>
+</a>
+<a class="contact-btn whatsapp disabled">
+<span>💬</span>
+<span>واتساپ (نمونه)</span>
+</a>
+</div>
+<p style="margin-top: 24px; font-size: 13px; opacity: 0.85;">
+🔒 نسخه نهایی پس از تأیید شما و با اطلاعات واقعی کسب‌وکار شخصی‌سازی می‌شود
+</p>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-inner">
+<div class="footer-logo">سمساری نمونه</div>
+<p class="footer-desc">خرید تخصصی لوازم خانگی دست دوم در تمام مناطق تهران با بهترین قیمت، تسویه نقدی فوری و حمل و نقل رایگان</p>
+<a href="tel:09120000000" class="footer-phone">۰۹۱۲ ۰۰۰ ۰۰۰۰</a>
+<div class="footer-divider"></div>
+<p class="footer-copy">© ۱۴۰۴ سمساری نمونه - نمونه اولیه برای نمایش</p>
+<div class="designer-credit">
+طراحی و کدنویسی: <strong>حافظ</strong>
+</div>
+</div>
+</footer>
+
+<!-- FLOATING -->
+<div class="floating">
+<a class="float-btn float-whatsapp" aria-label="واتساپ (نمونه)" title="نسخه نهایی">💬</a>
+<a href="tel:09120000000" class="float-btn float-phone" aria-label="تماس">📞</a>
+</div>
+
+<script>
+// HEADER SCROLL
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+if (window.scrollY > 20) header.classList.add('scrolled');
+else header.classList.remove('scrolled');
+});
+
+// MOBILE MENU
+function toggleMenu() {
+document.getElementById('nav').classList.toggle('open');
+}
+document.querySelectorAll('nav a').forEach(link => {
+link.addEventListener('click', () => {
+document.getElementById('nav').classList.remove('open');
+});
+});
+
+// FAQ
+function toggleFaq(el) {
+const item = el.parentElement;
+const isActive = item.classList.contains('active');
+document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+if (!isActive) item.classList.add('active');
+}
+
+// REVEAL
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.classList.add('visible');
+observer.unobserve(entry.target);
+}
+});
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
