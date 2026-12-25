@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سالن زیبایی | نمونه اولیه</title>
+<meta name="description" content="نمونه اولیه سایت سالن زیبایی و آرایش دائم - خدمات، قیمت، رزرو نوبت">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0f0d0c;
+--bg2:#151211;
+--card:#1a1614;
+--card2:#221d1a;
+--gold:#c9a227;
+--gold-light:#e3c05a;
+--text:#f2ece4;
+--muted:#a89c8e;
+--border:#332b26;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:'Vazirmatn',Tahoma,sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.9;
+overflow-x:hidden;
+}
+.container{max-width:1150px;margin:0 auto;padding:0 20px}
+::selection{background:var(--gold);color:#000}
+
+/* بنر نمونه */
+.demo-banner{
+background:linear-gradient(90deg,#3d2f00,#7a5c00,#3d2f00);
+color:#ffe9a3;
+text-align:center;
+padding:10px 16px;
+font-size:13px;
+font-weight:700;
+border-bottom:1px solid var(--gold);
+}
+.demo-banner strong{color:#fff}
+
+/* هدر */
+header{
+position:sticky;top:0;z-index:100;
+background:rgba(15,13,12,.92);
+backdrop-filter:blur(12px);
+border-bottom:1px solid var(--border);
+}
+header.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.6)}
+.header-inner{
+display:flex;justify-content:space-between;align-items:center;
+padding:14px 20px;max-width:1150px;margin:0 auto;gap:10px;
+}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.logo-icon{
+width:44px;height:44px;border-radius:50%;
+border:2px solid var(--gold);
+display:flex;align-items:center;justify-content:center;
+color:var(--gold);font-size:20px;font-weight:800;
+}
+.logo-text{font-weight:800;font-size:17px;letter-spacing:.5px}
+.logo-sub{font-size:10px;color:var(--muted);letter-spacing:2px}
+.logo-badge{
+background:rgba(201,162,39,.15);color:var(--gold);
+font-size:9px;padding:2px 8px;border-radius:8px;
+font-weight:700;margin-right:6px;border:1px solid rgba(201,162,39,.4);
+}
+nav ul{display:flex;list-style:none;gap:26px}
+nav a{
+text-decoration:none;color:var(--muted);font-weight:500;font-size:14px;
+transition:color .25s;position:relative;
+}
+nav a::after{
+content:'';position:absolute;bottom:-6px;right:0;width:0;height:1px;
+background:var(--gold);transition:width .3s;
+}
+nav a:hover{color:var(--gold)}
+nav a:hover::after{width:100%}
+.header-cta{display:flex;align-items:center;gap:8px}
+.lang-btn{
+background:transparent;border:1px solid var(--gold);color:var(--gold);
+border-radius:8px;padding:7px 12px;font-weight:700;font-size:13px;
+cursor:pointer;font-family:inherit;transition:.25s;
+}
+.lang-btn:hover{background:var(--gold);color:#000}
+.book-btn{
+display:flex;align-items:center;gap:6px;
+background:var(--gold);color:#0f0d0c;padding:10px 18px;border-radius:8px;
+text-decoration:none;font-weight:800;font-size:14px;transition:.25s;
+}
+.book-btn:hover{background:var(--gold-light);transform:translateY(-2px)}
+.menu-toggle{display:none;background:transparent;border:none;font-size:26px;cursor:pointer;color:var(--gold)}
+
+/* هیرو */
+.hero{
+padding:90px 0 100px;
+position:relative;
+overflow:hidden;
+}
+.hero::before{
+content:'';position:absolute;inset:0;
+background:
+radial-gradient(circle at 15% 20%, rgba(201,162,39,.15) 0%, transparent 45%),
+radial-gradient(circle at 85% 80%, rgba(201,162,39,.08) 0%, transparent 45%);
+pointer-events:none;
+}
+.hero-grid{
+position:relative;z-index:2;
+display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;
+}
+.hero-eyebrow{
+display:inline-flex;align-items:center;gap:10px;
+color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:700;
+margin-bottom:18px;
+}
+.hero-eyebrow::before{content:'';width:36px;height:1px;background:var(--gold)}
+.hero h1{
+font-size:clamp(30px,4.4vw,50px);
+font-weight:800;line-height:1.35;margin-bottom:20px;
+}
+.hero h1 em{
+font-style:normal;color:var(--gold);
+position:relative;
+}
+.hero-desc{
+color:var(--muted);font-size:16px;max-width:520px;margin-bottom:32px;
+}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+.btn{
+display:inline-flex;align-items:center;gap:8px;
+padding:14px 28px;border-radius:8px;text-decoration:none;
+font-weight:700;font-size:15px;transition:.25s;border:none;cursor:pointer;
+font-family:inherit;
+}
+.btn-gold{background:var(--gold);color:#0f0d0c}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-3px);box-shadow:0 12px 28px rgba(201,162,39,.3)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-stats{
+display:flex;gap:32px;padding-top:28px;border-top:1px solid var(--border);flex-wrap:wrap;
+}
+.stat-num{font-size:26px;font-weight:800;color:var(--gold)}
+.stat-label{font-size:12px;color:var(--muted)}
+
+.hero-visual{
+position:relative;aspect-ratio:4/5;border-radius:24px;
+background:linear-gradient(150deg,#2a221c,#1a1614 60%);
+border:1px solid var(--border);
+display:flex;align-items:center;justify-content:center;
+box-shadow:0 30px 70px rgba(0,0,0,.6);
+overflow:hidden;
+}
+.hero-visual::before{
+content:'';position:absolute;width:120%;height:120%;
+border:1px solid rgba(201,162,39,.25);border-radius:50%;
+top:-10%;right:-30%;
+}
+.hero-visual::after{
+content:'✨';font-size:120px;filter:drop-shadow(0 0 30px rgba(201,162,39,.5));
+}
+.hero-badge-float{
+position:absolute;bottom:24px;right:24px;
+background:rgba(15,13,12,.85);border:1px solid var(--gold);
+border-radius:12px;padding:12px 18px;backdrop-filter:blur(8px);
+}
+.hero-badge-float .n{color:var(--gold);font-weight:800;font-size:18px}
+.hero-badge-float .t{font-size:11px;color:var(--muted)}
+
+/* عنوان بخش‌ها */
+section{padding:80px 0}
+.section-title{text-align:center;margin-bottom:50px}
+.section-title .eyebrow{
+color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:700;
+display:block;margin-bottom:12px;
+}
+.section-title h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;margin-bottom:10px}
+.section-title p{color:var(--muted);font-size:15px;max-width:600px;margin:0 auto}
+
+/* خدمات + قیمت */
+.services{background:var(--bg2)}
+.services-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;
+}
+.service-card{
+background:var(--card);border:1px solid var(--border);
+border-radius:16px;padding:28px 24px;transition:.3s;
+position:relative;overflow:hidden;
+}
+.service-card::before{
+content:'';position:absolute;top:0;right:0;width:60px;height:60px;
+background:linear-gradient(135deg,transparent 50%,rgba(201,162,39,.12) 50%);
+}
+.service-card:hover{
+transform:translateY(-6px);border-color:var(--gold);
+box-shadow:0 20px 40px rgba(0,0,0,.5);
+}
+.service-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.service-emoji{font-size:32px}
+.service-price{color:var(--gold);font-weight:800;font-size:16px;direction:ltr}
+.service-name{font-size:18px;font-weight:700;margin-bottom:8px}
+.service-desc{font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:16px}
+.service-meta{
+font-size:12px;color:var(--muted);display:flex;gap:16px;
+padding-top:14px;border-top:1px dashed var(--border);
+}
+
+/* قبل / بعد */
+.before-after{background:var(--bg)}
+.ba-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;
+}
+.ba-item{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.ba-panels{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border)}
+.ba-panel{
+aspect-ratio:1/1;display:flex;flex-direction:column;
+align-items:center;justify-content:center;gap:8px;
+font-size:13px;font-weight:700;color:#fff;position:relative;
+}
+.ba-before{background:linear-gradient(135deg,#4a3f36,#2c2420)}
+.ba-after{background:linear-gradient(135deg,#7a5c00,#c9a227)}
+.ba-tag{
+position:absolute;top:10px;font-size:10px;padding:3px 10px;border-radius:10px;
+background:rgba(0,0,0,.45);font-weight:700;
+}
+.ba-cap{padding:16px;text-align:center;font-weight:700;font-size:14px}
+.ba-note{text-align:center;margin-top:26px;font-size:13px;color:var(--muted)}
+
+/* درباره من */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-photo{
+aspect-ratio:4/5;border-radius:24px;
+background:linear-gradient(160deg,#2a221c,#1a1614);
+border:1px solid var(--border);
+display:flex;align-items:center;justify-content:center;font-size:90px;
+box-shadow:0 30px 60px rgba(0,0,0,.5);
+}
+.about-text .eyebrow{
+color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:700;
+display:block;margin-bottom:12px;
+}
+.about-text h2{font-size:28px;font-weight:800;margin-bottom:18px;line-height:1.5}
+.about-text p{color:var(--muted);font-size:15px;margin-bottom:16px}
+.about-features{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.about-features li{display:flex;gap:12px;font-size:14px;align-items:flex-start}
+.about-features .check{
+width:22px;height:22px;border-radius:50%;background:var(--gold);
+color:#0f0d0c;font-size:12px;display:flex;align-items:center;justify-content:center;
+font-weight:800;flex-shrink:0;margin-top:3px;
+}
+
+/* نظرات */
+.testimonials{background:var(--bg2)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.testi-card{
+background:var(--card);border:1px solid var(--border);
+border-radius:16px;padding:26px;position:relative;
+}
+.testi-quote{font-size:40px;color:var(--gold);line-height:1;opacity:.4;margin-bottom:10px}
+.testi-text{font-size:14px;color:var(--text);line-height:2;margin-bottom:18px}
+.testi-author{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--border)}
+.testi-avatar{
+width:44px;height:44px;border-radius:50%;
+background:linear-gradient(135deg,var(--gold),#7a5c00);
+display:flex;align-items:center;justify-content:center;
+font-weight:800;color:#0f0d0c;font-size:16px;
+}
+.testi-name{font-weight:700;font-size:14px}
+.testi-role{font-size:11px;color:var(--muted)}
+
+/* رزرو نوبت */
+.booking{background:var(--bg)}
+.booking-wrap{
+max-width:760px;margin:0 auto;
+background:var(--card);border:1px solid var(--border);
+border-radius:20px;padding:34px 28px;
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:13px;color:var(--muted);font-weight:600}
+.form-group input,
+.form-group select{
+padding:13px 14px;border-radius:10px;border:1px solid var(--border);
+background:#0f0d0c;color:var(--text);font-family:inherit;font-size:14px;
+}
+.form-group input:focus,
+.form-group select:focus{outline:none;border-color:var(--gold)}
+.form-msg{margin-top:14px;font-size:13px;text-align:center;min-height:18px}
+.form-msg.ok{color:#4ade80}
+.form-msg.err{color:#f87171}
+
+/* سوالات متداول */
+.faq{background:var(--bg2)}
+.faq-list{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{
+background:var(--card);border:1px solid var(--border);
+border-radius:12px;overflow:hidden;transition:.3s;
+}
+.faq-item.active{border-color:var(--gold)}
+.faq-q{
+padding:18px 22px;font-size:15px;font-weight:700;cursor:pointer;
+display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.faq-item.active .faq-q{color:var(--gold)}
+.faq-icon{font-size:22px;transition:transform .3s;flex-shrink:0;color:var(--gold)}
+.faq-item.active .faq-icon{transform:rotate(45deg)}
+.faq-a{
+max-height:0;overflow:hidden;transition:max-height .4s ease;
+padding:0 22px;color:var(--muted);font-size:14px;line-height:2;
+}
+.faq-item.active .faq-a{max-height:320px;padding-bottom:18px}
+
+/* تماس */
+.contact{background:var(--bg)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.contact-info{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px}
+.contact-info h3{color:var(--gold);font-size:17px;margin-bottom:18px}
+.contact-line{
+display:flex;align-items:center;gap:12px;padding:10px 0;
+font-size:14px;color:var(--muted);text-decoration:none;
+border-bottom:1px dashed var(--border);
+}
+.contact-line:last-of-type{border-bottom:none}
+.contact-line:hover{color:var(--gold)}
+.contact-line .ci{font-size:18px}
+.contact-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.contact-btn{
+display:inline-flex;align-items:center;gap:8px;
+padding:12px 22px;border-radius:10px;text-decoration:none;
+font-weight:700;font-size:14px;transition:.25s;
+}
+.contact-btn.primary{background:var(--gold);color:#0f0d0c}
+.contact-btn.primary:hover{background:var(--gold-light)}
+.contact-btn.disabled{
+background:#2a2522;color:#6b6259;cursor:not-allowed;
+pointer-events:none;border:1px dashed var(--border);
+}
+.map-wrap{
+border-radius:16px;overflow:hidden;border:1px solid var(--border);
+display:flex;flex-direction:column;min-height:320px;
+}
+.map-wrap iframe{border:0;width:100%;flex:1;min-height:280px;filter:grayscale(.3) contrast(1.1)}
+.map-note{font-size:11px;color:var(--muted);text-align:center;padding:10px;background:var(--card)}
+
+/* فوتر */
+footer{background:#0a0908;border-top:1px solid var(--border);padding:44px 0 24px;text-align:center}
+.footer-logo{font-size:20px;font-weight:800;color:var(--gold);margin-bottom:10px}
+.footer-desc{color:var(--muted);font-size:13px;max-width:460px;margin:0 auto 18px}
+.footer-phone{color:var(--gold);font-weight:800;font-size:18px;text-decoration:none;direction:ltr;display:inline-block;margin-bottom:18px}
+.footer-divider{height:1px;background:var(--border);margin:18px 0 14px}
+.footer-copy{font-size:12px;color:var(--muted)}
+.designer-credit{margin-top:14px;padding-top:14px;border-top:1px dashed var(--border);font-size:12px;color:var(--muted)}
+.designer-credit strong{color:var(--gold);font-size:14px}
+
+/* دکمه شناور */
+.floating{position:fixed;bottom:22px;left:22px;z-index:99}
+.float-btn{
+width:56px;height:56px;border-radius:50%;
+background:var(--gold);color:#0f0d0c;
+display:flex;align-items:center;justify-content:center;
+font-size:24px;text-decoration:none;
+box-shadow:0 10px 30px rgba(201,162,39,.4);
+transition:.3s;
+}
+.float-btn:hover{transform:scale(1.1)}
+
+/* انیمیشن ورود */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media (max-width:900px){
+nav ul{display:none}
+nav.open ul{
+display:flex;flex-direction:column;position:absolute;top:100%;right:0;left:0;
+background:var(--card);padding:18px 22px;gap:14px;
+border-bottom:1px solid var(--gold);
+}
+.menu-toggle{display:block}
+.book-btn span.bk{display:none}
+.hero-grid{grid-template-columns:1fr;gap:34px}
+.hero-visual{aspect-ratio:16/10;order:-1}
+.about-grid{grid-template-columns:1fr;gap:30px}
+.about-photo{aspect-ratio:16/10}
+.contact-grid{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+section{padding:56px 0}
+.hero{padding:56px 0 66px}
+.form-grid{grid-template-columns:1fr}
+.hero-stats{gap:22px}
+.stat-num{font-size:22px}
+.lang-btn{padding:6px 10px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+⚠️ <strong data-fa="نمونه اولیه" data-en="Sample demo">نمونه اولیه</strong> —
+<span data-fa="نسخه نهایی با اطلاعات واقعی کسب‌وکار شما شخصی‌سازی می‌شود" data-en="Final version customized with your real business info">نسخه نهایی با اطلاعات واقعی کسب‌وکار شما شخصی‌سازی می‌شود</span>
+</div>
+
+<header id="header">
+<div class="header-inner">
+<a href="#" class="logo">
+<div class="logo-icon">س</div>
+<div>
+<div class="logo-text">
+<span data-fa="سالن زیبایی نمونه" data-en="Sample Beauty Salon">سالن زیبایی نمونه</span>
+<span class="logo-badge" data-fa="نمونه" data-en="demo">نمونه</span>
+</div>
+<div class="logo-sub" data-fa="آرایش دائم و زیبایی" data-en="PERMANENT MAKEUP">آرایش دائم و زیبایی</div>
+</div>
+</a>
+
+<nav id="nav">
+<ul>
+<li><a href="#services" data-fa="خدمات و قیمت" data-en="Services">خدمات و قیمت</a></li>
+<li><a href="#gallery" data-fa="قبل و بعد" data-en="Before & After">قبل و بعد</a></li>
+<li><a href="#about" data-fa="درباره من" data-en="About">درباره من</a></li>
+<li><a href="#testimonials" data-fa="نظرات" data-en="Reviews">نظرات</a></li>
+<li><a href="#faq" data-fa="سوالات" data-en="FAQ">سوالات</a></li>
+<li><a href="#contact" data-fa="تماس" data-en="Contact">تماس</a></li>
+</ul>
+</nav>
+
+<div class="header-cta">
+<button class="lang-btn" id="lang-btn" onclick="toggleLang()">EN</button>
+<a href="#booking" class="book-btn">
+<span>📅</span><span class="bk" data-fa="رزرو نوبت" data-en="Book now">رزرو نوبت</span>
+</a>
+<button class="menu-toggle" onclick="toggleMenu()" aria-label="menu">☰</button>
+</div>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+<div class="hero-grid">
+<div>
+<div class="hero-eyebrow" data-fa="سالن تخصصی زیبایی" data-en="SPECIALIZED BEAUTY SALON">سالن تخصصی زیبایی</div>
+<h1>
+<span data-fa="زیبایی که" data-en="Beauty that">زیبایی که</span>
+<em data-fa="ماندگار" data-en="lasts">ماندگار</em>
+<span data-fa="است" data-en="forever">است</span>
+</h1>
+<p class="hero-desc" data-fa="آرایش دائم حرفه‌ای با مواد اورجینال، محیطی آرام و نتیجه‌ای کاملاً طبیعی. مشاوره رایگان قبل از هر خدمت." data-en="Professional permanent makeup with original products, a calm environment and a completely natural result. Free consultation before every service.">
+آرایش دائم حرفه‌ای با مواد اورجینال، محیطی آرام و نتیجه‌ای کاملاً طبیعی. مشاوره رایگان قبل از هر خدمت.
+</p>
+<div class="hero-buttons">
+<a href="#booking" class="btn btn-gold"><span data-fa="📅 رزرو نوبت" data-en="📅 Book now">📅 رزرو نوبت</span></a>
+<a href="#services" class="btn btn-ghost"><span data-fa="مشاهده خدمات" data-en="See services">مشاهده خدمات</span></a>
+</div>
+<div class="hero-stats">
+<div>
+<div class="stat-num">+۷</div>
+<div class="stat-label" data-fa="سال تجربه" data-en="Years of experience">سال تجربه</div>
+</div>
+<div>
+<div class="stat-num">+۵۰۰</div>
+<div class="stat-label" data-fa="مشتری راضی" data-en="Happy clients">مشتری راضی</div>
+</div>
+<div>
+<div class="stat-num">۱۰۰٪</div>
+<div class="stat-label" data-fa="مواد اورجینال" data-en="Original products">مواد اورجینال</div>
+</div>
+</div>
+</div>
+<div class="hero-visual">
+<div class="hero-badge-float">
+<div class="n">✨ ۴.۹/۵</div>
+<div class="t" data-fa="رضایت مشتریان" data-en="Client rating">رضایت مشتریان</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="services" id="services">
+<div class="container">
+<div class="section-title reveal">
+<span class="eyebrow" data-fa="خدمات ما" data-en="OUR SERVICES">خدمات ما</span>
+<h2 data-fa="خدمات و لیست قیمت" data-en="Services & Pricing">خدمات و لیست قیمت</h2>
+<p data-fa="قیمت‌ها نمونه هستند و در نسخه نهایی با تعرفه‌ی واقعی شما جایگزین می‌شوند" data-en="Sample prices — replaced with your real prices in the final version">قیمت‌ها نمونه هستند و در نسخه نهایی با تعرفه‌ی واقعی شما جایگزین می‌شوند</p>
+</div>
+
+<div class="services-grid">
+<div class="service-card reveal">
+<div class="service-top">
+<span class="service-emoji">🖌️</span>
+<span class="service-price">۲,۵۰۰,۰۰۰</span>
+</div>
+<div class="service-name" data-fa="میکروبلیدینگ ابرو" data-en="Microblading">میکروبلیدینگ ابرو</div>
+<div class="service-desc" data-fa="طراحی خط‌خطی طبیعی و ماندگار" data-en="Natural hair-stroke brow design">طراحی خط‌خطی طبیعی و ماندگار</div>
+<div class="service-meta">
+<span data-fa="⏱ ۲ ساعت" data-en="⏱ 2 hours">⏱ ۲ ساعت</span>
+<span data-fa="✅ جلسه ترمیم رایگان" data-en="✅ Free touch-up">✅ جلسه ترمیم رایگان</span>
+</div>
+</div>
+
+<div class="service-card reveal">
+<div class="service-top">
+<span class="service-emoji">💄</span>
+<span class="service-price">۲,۸۰۰,۰۰۰</span>
+</div>
+<div class="service-name" data-fa="تاتو لب" data-en="Lip Tattoo">تاتو لب</div>
+<div class="service-desc" data-fa="رنگ‌آمیزی طبیعی و خوش‌حالت لب" data-en="Natural, flattering lip color">رنگ‌آمیزی طبیعی و خوش‌حالت لب</div>
+<div class="service-meta">
+<span data-fa="⏱ ۲.۵ ساعت" data-en="⏱ 2.5 hours">⏱ ۲.۵ ساعت</span>
+<span data-fa="✅ مشاوره رایگان" data-en="✅ Free consultation">✅ مشاوره رایگان</span>
+</div>
+</div>
+
+<div class="service-card reveal">
+<div class="service-top">
+<span class="service-emoji">👁️</span>
+<span class="service-price">۱,۸۰۰,۰۰۰</span>
+</div>
+<div class="service-name" data-fa="خط چشم" data-en="Eyeliner">خط چشم</div>
+<div class="service-desc" data-fa="خط چشم طبیعی یا گرافیکی، به انتخاب شما" data-en="Natural or graphic eyeliner, your choice">خط چشم طبیعی یا گرافیکی، به انتخاب شما</div>
+<div class="service-meta">
+<span data-fa="⏱ ۱.۵ ساعت" data-en="⏱ 1.5 hours">⏱ ۱.۵ ساعت</span>
+<span data-fa="✅ ترمیم رایگان" data-en="✅ Free touch-up">✅ ترمیم رایگان</span>
+</div>
+</div>
+
+<div class="service-card reveal">
+<div class="service-top">
+<span class="service-emoji">👀</span>
+<span class="service-price">۹۰۰,۰۰۰</span>
+</div>
+<div class="service-name" data-fa="لیفت مژه" data-en="Lash Lift">لیفت مژه</div>
+<div class="service-desc" data-fa="مژه‌های فر، بلند و خوش‌حالت" data-en="Curled, long, well-shaped lashes">مژه‌های فر، بلند و خوش‌حالت</div>
+<div class="service-meta">
+<span data-fa="⏱ ۱ ساعت" data-en="⏱ 1 hour">⏱ ۱ ساعت</span>
+<span data-fa="✅ ماندگاری ۲ ماه" data-en="✅ Lasts 2 months">✅ ماندگاری ۲ ماه</span>
+</div>
+</div>
+
+<div class="service-card reveal">
+<div class="service-top">
+<span class="service-emoji">✨</span>
+<span class="service-price">۲,۲۰۰,۰۰۰</span>
+</div>
+<div class="service-name" data-fa="پودر ابرو" data-en="Powder Brows">پودر ابرو</div>
+<div class="service-desc" data-fa="ابروی پرپشت و خوش‌فرم با افکت پودری" data-en="Full, shaped brows with a powdery effect">ابروی پرپشت و خوش‌فرم با افکت پودری</div>
+<div class="service-meta">
+<span data-fa="⏱ ۲ ساعت" data-en="⏱ 2 hours">⏱ ۲ ساعت</span>
+<span data-fa="✅ ترمیم رایگان" data-en="✅ Free touch-up">✅ ترمیم رایگان</span>
+</div>
+</div>
+
+<div class="service-card reveal">
+<div class="service-top">
+<span class="service-emoji">🎨</span>
+<span class="service-price">استعلام</span>
+</div>
+<div class="service-name" data-fa="اصلاح و ترمیم" data-en="Correction & Touch-up">اصلاح و ترمیم</div>
+<div class="service-desc" data-fa="اصلاح یا ترمیم کارهای قبلی، با مشاوره تخصصی" data-en="Correction or touch-up of previous work, with expert advice">اصلاح یا ترمیم کارهای قبلی، با مشاوره تخصصی</div>
+<div class="service-meta">
+<span data-fa="📞 تماس" data-en="📞 Call us">📞 تماس</span>
+<span data-fa="✅ مشاوره رایگان" data-en="✅ Free consultation">✅ مشاوره رایگان</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="before-after" id="gallery">
+<div class="container">
+<div class="section-title reveal">
+<span class="eyebrow" data-fa="نمونه‌کارها" data-en="PORTFOLIO">نمونه‌کارها</span>
+<h2 data-fa="قبل و بعد" data-en="Before & After">قبل و بعد</h2>
+<p data-fa="در نسخه نهایی، عکس‌های واقعی کارهای شما اینجا قرار می‌گیرد" data-en="In the final version, real photos of your work will appear here">در نسخه نهایی، عکس‌های واقعی کارهای شما اینجا قرار می‌گیرد</p>
+</div>
+
+<div class="ba-grid">
+<div class="ba-item reveal">
+<div class="ba-panels">
+<div class="ba-panel ba-before"><span class="ba-tag" data-fa="قبل" data-en="Before">قبل</span>🖌️</div>
+<div class="ba-panel ba-after"><span class="ba-tag" data-fa="بعد" data-en="After">بعد</span>🖌️</div>
+</div>
+<div class="ba-cap" data-fa="میکروبلیدینگ ابرو" data-en="Eyebrow Microblading">میکروبلیدینگ ابرو</div>
+</div>
+<div class="ba-item reveal">
+<div class="ba-panels">
+<div class="ba-panel ba-before"><span class="ba-tag" data-fa="قبل" data-en="Before">قبل</span>💄</div>
+<div class="ba-panel ba-after"><span class="ba-tag" data-fa="بعد" data-en="After">بعد</span>💄</div>
+</div>
+<div class="ba-cap" data-fa="تاتو لب" data-en="Lip Tattoo">تاتو لب</div>
+</div>
+<div class="ba-item reveal">
+<div class="ba-panels">
+<div class="ba-panel ba-before"><span class="ba-tag" data-fa="قبل" data-en="Before">قبل</span>👁️</div>
+<div class="ba-panel ba-after"><span class="ba-tag" data-fa="بعد" data-en="After">بعد</span>👁️</div>
+</div>
+<div class="ba-cap" data-fa="خط چشم" data-en="Eyeliner">خط چشم</div>
+</div>
+</div>
+
+<p class="ba-note" data-fa="این بخش نمونه است — با افزودن عکس‌های واقعی شما در نسخه نهایی کامل می‌شود" data-en="This section is a placeholder — completed with your real photos in the final version">این بخش نمونه است — با افزودن عکس‌های واقعی شما در نسخه نهایی کامل می‌شود</p>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="container">
+<div class="about-grid">
+<div class="about-photo reveal">💇‍♀️</div>
+<div class="about-text reveal">
+<span class="eyebrow" data-fa="درباره من" data-en="ABOUT ME">درباره من</span>
+<h2 data-fa="هنر زیبایی، با دقت و ظرافت" data-en="The art of beauty, with precision and delicacy">هنر زیبایی، با دقت و ظرافت</h2>
+<p data-fa="من [نام شما]، متخصص آرایش دائم با [X] سال سابقه در زمینه‌ی میکروپیگمنتیشن، تاتو لب و خط چشم هستم. هدف من این است که زیبایی طبیعی شما را دوچندان کنم." data-en="I am [Your Name], a permanent makeup specialist with [X] years of experience in microblading, lip tattoo and eyeliner. My goal is to enhance your natural beauty.">
+من [نام شما]، متخصص آرایش دائم با [X] سال سابقه در زمینه‌ی میکروپیگمنتیشن، تاتو لب و خط چشم هستم. هدف من این است که زیبایی طبیعی شما را دوچندان کنم.
+</p>
+<p data-fa="با رعایت کامل اصول بهداشتی و استفاده از مواد اورجینال، تجربه‌ای امن و آرامش‌بخش برای شما رقم می‌زنم." data-en="With full hygiene standards and original products, I create a safe and relaxing experience for you.">
+با رعایت کامل اصول بهداشتی و استفاده از مواد اورجینال، تجربه‌ای امن و آرامش‌بخش برای شما رقم می‌زنم.
+</p>
+<ul class="about-features">
+<li><span class="check">✓</span><span data-fa="مشاوره رایگان قبل از هر خدمت" data-en="Free consultation before every service">مشاوره رایگان قبل از هر خدمت</span></li>
+<li><span class="check">✓</span><span data-fa="مواد اورجینال و دارای مجوز" data-en="Original, certified products">مواد اورجینال و دارای مجوز</span></li>
+<li><span class="check">✓</span><span data-fa="ابزار استریل و محیط بهداشتی" data-en="Sterile tools, hygienic environment">ابزار استریل و محیط بهداشتی</span></li>
+<li><span class="check">✓</span><span data-fa="پشتیبانی کامل بعد از عمل" data-en="Complete aftercare support">پشتیبانی کامل بعد از عمل</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="testimonials" id="testimonials">
+<div class="container">
+<div class="section-title reveal">
+<span class="eyebrow" data-fa="نظرات مشتریان" data-en="TESTIMONIALS">نظرات مشتریان</span>
+<h2 data-fa="مشتریان ما چه می‌گویند" data-en="What our clients say">مشتریان ما چه می‌گویند</h2>
+</div>
+
+<div class="testi-grid">
+<div class="testi-card reveal">
+<div class="testi-quote">"</div>
+<p class="testi-text" data-fa="خیلی راضی بودم! ابروهام کاملاً طبیعی شد و ماندگاریش هم عالیه. حتماً دوباره میام." data-en="Very satisfied! My brows look completely natural and the lasting is great. Will definitely come back.">خیلی راضی بودم! ابروهام کاملاً طبیعی شد و ماندگاریش هم عالیه. حتماً دوباره میام.</p>
+<div class="testi-author">
+<div class="testi-avatar">م</div>
+<div>
+<div class="testi-name" data-fa="مریم" data-en="Maryam">مریم</div>
+<div class="testi-role" data-fa="مشتری" data-en="Client">مشتری</div>
+</div>
+</div>
+</div>
+
+<div class="testi-card reveal">
+<div class="testi-quote">"</div>
+<p class="testi-text" data-fa="برخورد خیلی حرفه‌ای و محیط تمیز و آرامش‌بخش. تاتو لبم دقیقاً همون رنگ دلخواهم شد." data-en="Professional approach and a clean, calm environment. My lip tattoo came out exactly the color I wanted.">برخورد خیلی حرفه‌ای و محیط تمیز و آرامش‌بخش. تاتو لبم دقیقاً همون رنگ دلخواهم شد.</p>
+<div class="testi-author">
+<div class="testi-avatar">س</div>
+<div>
+<div class="testi-name" data-fa="سارا" data-en="Sara">سارا</div>
+<div class="testi-role" data-fa="مشتری" data-en="Client">مشتری</div>
+</div>
+</div>
+</div>
+
+<div class="testi-card reveal">
+<div class="testi-quote">"</div>
+<p class="testi-text" data-fa="از مشاوره اولیه تا بعد از عمل، همه چیز عالی بود. خط چشمم خیلی قشنگ شده." data-en="From the first consultation to aftercare, everything was great. My eyeliner looks beautiful.">از مشاوره اولیه تا بعد از عمل، همه چیز عالی بود. خط چشمم خیلی قشنگ شده.</p>
+<div class="testi-author">
+<div class="testi-avatar">ن</div>
+<div>
+<div class="testi-name" data-fa="نگار" data-en="Negar">نگار</div>
+<div class="testi-role" data-fa="مشتری" data-en="Client">مشتری</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="booking" id="booking">
+<div class="container">
+<div class="section-title reveal">
+<span class="eyebrow" data-fa="رزرو نوبت" data-en="BOOKING">رزرو نوبت</span>
+<h2 data-fa="نوبت خود را رزرو کنید" data-en="Book your appointment">نوبت خود را رزرو کنید</h2>
+<p data-fa="فرم زیر نمونه است — در نسخه نهایی، درخواست شما به پیامک/ایمیل شما ارسال می‌شود" data-en="This form is a sample — in the final version your request is sent to your SMS/email">فرم زیر نمونه است — در نسخه نهایی، درخواست شما به پیامک/ایمیل شما ارسال می‌شود</p>
+</div>
+
+<div class="booking-wrap reveal">
+<form id="booking-form" onsubmit="return submitBooking(event)">
+<div class="form-grid">
+<div class="form-group">
+<label data-fa="نام و نام خانوادگی" data-en="Full name">نام و نام خانوادگی</label>
+<input type="text" id="bk-name" placeholder="مثال: سارا محمدی" required>
+</div>
+<div class="form-group">
+<label data-fa="شماره تماس" data-en="Phone number">شماره تماس</label>
+<input type="tel" id="bk-phone" placeholder="09120000000" required>
+</div>
+<div class="form-group">
+<label data-fa="انتخاب خدمت" data-en="Select service">انتخاب خدمت</label>
+<select id="bk-service" required>
+<option value="" data-fa="انتخاب کنید..." data-en="Choose...">انتخاب کنید...</option>
+<option data-fa="میکروبلیدینگ ابرو" data-en="Microblading">میکروبلیدینگ ابرو</option>
+<option data-fa="تاتو لب" data-en="Lip Tattoo">تاتو لب</option>
+<option data-fa="خط چشم" data-en="Eyeliner">خط چشم</option>
+<option data-fa="لیفت مژه" data-en="Lash Lift">لیفت مژه</option>
+<option data-fa="پودر ابرو" data-en="Powder Brows">پودر ابرو</option>
+<option data-fa="مشاوره" data-en="Consultation">مشاوره</option>
+</select>
+</div>
+<div class="form-group">
+<label data-fa="تاریخ مورد نظر" data-en="Preferred date">تاریخ مورد نظر</label>
+<input type="date" id="bk-date" required>
+</div>
+<div class="form-group full">
+<label data-fa="توضیحات (اختیاری)" data-en="Notes (optional)">توضیحات (اختیاری)</label>
+<input type="text" id="bk-note" placeholder="مثال: ساعت ۱۴ به بعد">
+</div>
+</div>
+<div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+<button type="submit" class="btn btn-gold" style="flex:1;justify-content:center;">
+<span data-fa="📩 ثبت درخواست" data-en="📩 Send request">📩 ثبت درخواست</span>
+</button>
+</div>
+<div class="form-msg" id="bk-msg"></div>
+</form>
+</div>
+</div>
+</section>
+
+<section class="faq" id="faq">
+<div class="container">
+<div class="section-title reveal">
+<span class="eyebrow" data-fa="سوالات متداول" data-en="FAQ">سوالات متداول</span>
+<h2 data-fa="پاسخ سوالات رایج شما" data-en="Answers to common questions">پاسخ سوالات رایج شما</h2>
+</div>
+
+<div class="faq-list">
+<div class="faq-item reveal">
+<div class="faq-q" onclick="toggleFaq(this)">
+<span data-fa="ماندگاری آرایش دائم چقدر است؟" data-en="How long does permanent makeup last?">ماندگاری آرایش دائم چقدر است؟</span>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-a" data-fa="معمولاً بین ۱ تا ۳ سال، بسته به نوع پوست، مراقبت و سبک زندگی متفاوت است. با مراقبت صحیح، ماندگاری بیشتری خواهد داشت." data-en="Usually 1 to 3 years depending on skin type, care and lifestyle. Proper aftercare extends the result.">
+معمولاً بین ۱ تا ۳ سال، بسته به نوع پوست، مراقبت و سبک زندگی متفاوت است. با مراقبت صحیح، ماندگاری بیشتری خواهد داشت.
+</div>
+</div>
+
+<div class="faq-item reveal">
+<div class="faq-q" onclick="toggleFaq(this)">
+<span data-fa="آیا درد دارد؟" data-en="Does it hurt?">آیا درد دارد؟</span>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-a" data-fa="قبل از کار از بی‌حسی موضعی استفاده می‌شود تا کمترین درد را حس کنید. اکثر مراجعین درد را خفیف توصیف می‌کنند." data-en="A topical anesthetic is applied beforehand, minimizing discomfort. Most clients describe it as mild.">
+قبل از کار از بی‌حسی موضعی استفاده می‌شود تا کمترین درد را حس کنید. اکثر مراجعین درد را خفیف توصیف می‌کنند.
+</div>
+</div>
+
+<div class="faq-item reveal">
+<div class="faq-q" onclick="toggleFaq(this)">
+<span data-fa="چند جلسه لازم است؟" data-en="How many sessions are needed?">چند جلسه لازم است؟</span>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-a" data-fa="معمولاً ۱ جلسه اصلی + ۱ جلسه ترمیم (بعد از حدود ۳۰ روز) برای بهترین نتیجه." data-en="Usually one main session plus one touch-up session (about 30 days later) for the best result.">
+معمولاً ۱ جلسه اصلی + ۱ جلسه ترمیم (بعد از حدود ۳۰ روز) برای بهترین نتیجه.
+</div>
+</div>
+
+<div class="faq-item reveal">
+<div class="faq-q" onclick="toggleFaq(this)">
+<span data-fa="مراقبت بعد از عمل چگونه است؟" data-en="What is the aftercare?">مراقبت بعد از عمل چگونه است؟</span>
+<span class="faq-icon">+</span>
+</div>
+<div class="faq-a" data-fa="دستورالعمل کامل مراقبت پس از عمل (از شستشو تا پماد و پرهیز از آفتاب) در پایان جلسه به شما آموزش داده می‌شود." data-en="Full aftercare instructions (washing, ointment, sun protection) are provided at the end of the session.">
+دستورالعمل کامل مراقبت پس از عمل (از شستشو تا پماد و پرهیز از آفتاب) در پایان جلسه به شما آموزش داده می‌شود.
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container">
+<div class="section-title reveal">
+<span class="eyebrow" data-fa="تماس" data-en="CONTACT">تماس</span>
+<h2 data-fa="با ما در تماس باشید" data-en="Get in touch">با ما در تماس باشید</h2>
+</div>
+
+<div class="contact-grid">
+<div class="contact-info reveal">
+<h3 data-fa="اطلاعات تماس" data-en="Contact info">اطلاعات تماس</h3>
+<a href="tel:09120000000" class="contact-line">
+<span class="ci">📞</span><span dir="ltr">0912 000 0000</span>
+</a>
+<div class="contact-line">
+<span class="ci">📍</span>
+<span data-fa="تهران، آدرس نمونه — در نسخه نهایی آدرس واقعی شما" data-en="Tehran, sample address — final version uses your real address">تهران، آدرس نمونه — در نسخه نهایی آدرس واقعی شما</span>
+</div>
+<div class="contact-line">
+<span class="ci">🕐</span>
+<span data-fa="شنبه تا پنجشنبه، ۱۰ تا ۲۰" data-en="Sat–Thu, 10am–8pm">شنبه تا پنجشنبه، ۱۰ تا ۲۰</span>
+</div>
+<div class="contact-cta">
+<a class="contact-btn disabled"><span>📞</span><span dir="ltr">0912 000 0000</span></a>
+<a class="contact-btn disabled"><span>💬</span><span data-fa="واتساپ (نمونه)" data-en="WhatsApp (sample)">واتساپ (نمونه)</span></a>
+</div>
+</div>
+
+<div class="map-wrap reveal">
+<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=50.0%2C36.26%2C50.02%2C36.28&layer=mapnik&marker=36.2688%2C50.0041" loading="lazy"></iframe>
+<div class="map-note" data-fa="موقعیت نمونه — در نسخه نهایی نقشه گوگل با آدرس واقعی شما" data-en="Sample location — final version has Google Maps with your real address">موقعیت نمونه — در نسخه نهایی نقشه گوگل با آدرس واقعی شما</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-logo" data-fa="سالن زیبایی نمونه" data-en="Sample Beauty Salon">سالن زیبایی نمونه</div>
+<p class="footer-desc" data-fa="آرایش دائم حرفه‌ای با مواد اورجینال و محیط بهداشتی" data-en="Professional permanent makeup with original products and a hygienic environment">آرایش دائم حرفه‌ای با مواد اورجینال و محیط بهداشتی</p>
+<a href="tel:09120000000" class="footer-phone">0912 000 0000</a>
+<div class="footer-divider"></div>
+<p class="footer-copy">© ۱۴۰۴ — <span data-fa="نمونه اولیه برای نمایش" data-en="Sample demo">نمونه اولیه برای نمایش</span></p>
+<div class="designer-credit">
+<span data-fa="طراحی و کدنویسی:" data-en="Designed & coded by:">طراحی و کدنویسی:</span> <strong>حافظ</strong>
+</div>
+</div>
+</footer>
+
+<a href="tel:09120000000" class="floating" aria-label="تماس">
+<div class="float-btn">📞</div>
+</a>
+
+<script>
+// ============ زبان ============
+var currentLang = 'fa';
+function applyLang(lang){
+currentLang = lang;
+document.documentElement.lang = lang;
+document.documentElement.dir = (lang === 'fa') ? 'rtl' : 'ltr';
+var els = document.querySelectorAll('[data-fa]');
+for (var i = 0; i < els.length; i++){
+var el = els[i];
+var val = (lang === 'fa') ? el.getAttribute('data-fa') : el.getAttribute('data-en');
+if (val !== null) el.textContent = val;
+}
+document.title = (lang === 'fa') ? 'سالن زیبایی | نمونه اولیه' : 'Beauty Salon | Sample';
+document.getElementById('lang-btn').textContent = (lang === 'fa') ? 'EN' : 'فا';
+}
+function toggleLang(){
+applyLang(currentLang === 'fa' ? 'en' : 'fa');
+}
+
+// ============ هدر ============
+var header = document.getElementById('header');
+window.addEventListener('scroll', function(){
+if (window.scrollY > 20) header.classList.add('scrolled');
+else header.classList.remove('scrolled');
+});
+
+// ============ منوی موبایل ============
+function toggleMenu(){
+document.getElementById('nav').classList.toggle('open');
+}
+var navLinks = document.querySelectorAll('nav a');
+for (var j = 0; j < navLinks.length; j++){
+navLinks[j].addEventListener('click', function(){
+document.getElementById('nav').classList.remove('open');
+});
+}
+
+// ============ FAQ ============
+function toggleFaq(el){
+var item = el.parentElement;
+var active = item.classList.contains('active');
+var items = document.querySelectorAll('.faq-item');
+for (var k = 0; k < items.length; k++){ items[k].classList.remove('active'); }
+if (!active) item.classList.add('active');
+}
+
+// ============ فرم رزرو ============
+function submitBooking(ev){
+ev.preventDefault();
+var name = document.getElementById('bk-name').value.trim();
+var phone = document.getElementById('bk-phone').value.trim();
+var service = document.getElementById('bk-service').value;
+var date = document.getElementById('bk-date').value;
+var msg = document.getElementById('bk-msg');
+msg.className = 'form-msg';
+msg.textContent = '';
+
+if (name.length < 2){
+msg.classList.add('err');
+msg.textContent = (currentLang === 'fa') ? 'لطفاً نام خود را وارد کنید.' : 'Please enter your name.';
+return false;
+}
+var cleanPhone = phone.replace(/[۰-۹]/g, function(d){
+var map = {'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
+return map[d];
+});
+if (!/^09\d{9}$/.test(cleanPhone)){
+msg.classList.add('err');
+msg.textContent = (currentLang === 'fa') ? 'شماره موبایل معتبر نیست (۰۹xxxxxxxxx).' : 'Invalid phone number.';
+return false;
+}
+if (!service){
+msg.classList.add('err');
+msg.textContent = (currentLang === 'fa') ? 'لطفاً یک خدمت انتخاب کنید.' : 'Please select a service.';
+return false;
+}
+if (!date){
+msg.classList.add('err');
+msg.textContent = (currentLang === 'fa') ? 'لطفاً تاریخ را انتخاب کنید.' : 'Please select a date.';
+return false;
+}
+
+msg.classList.add('ok');
+msg.textContent = (currentLang === 'fa')
+? '✅ درخواست شما ثبت شد (نمونه). در نسخه نهایی، به پیامک/ایمیل شما ارسال می‌شود.'
+: '✅ Your request was received (sample). In the final version, it will be sent to your SMS/email.';
+
+document.getElementById('booking-form').reset();
+return false;
+}
+
+// ============ انیمیشن ورود ============
+var observer = new IntersectionObserver(function(entries){
+for (var i = 0; i < entries.length; i++){
+if (entries[i].isIntersecting){
+entries[i].target.classList.add('visible');
+observer.unobserve(entries[i].target);
+}
+}
+}, { threshold: 0.1 });
+var reveals = document.querySelectorAll('.reveal');
+for (var r = 0; r < reveals.length; r++){ observer.observe(reveals[r]); }
+</script>
+</body>
+</html>
