@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوکس اکسسوری | فروشگاه اکسسوری</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- هدر شفاف -->
+<header class="header" id="header">
+<div class="container nav-wrap">
+<a href="#home" class="logo">LUX<span>Accessory</span></a>
+<nav class="nav" id="nav">
+<a href="#home">خانه</a>
+<a href="#products">محصولات</a>
+<a href="#about">درباره ما</a>
+<a href="#contact">تماس با ما</a>
+</nav>
+<div class="nav-actions">
+<button class="cart-btn" id="cartBtn" aria-label="سبد خرید">
+🛒 <span class="cart-badge" id="cartCount">۰</span>
+</button>
+<button class="menu-btn" id="menuBtn" aria-label="منو">☰</button>
+</div>
+</div>
+</header>
+
+<!-- بنر اصلی -->
+<section class="hero" id="home">
+<div class="hero-overlay"></div>
+<div class="container hero-content">
+<span class="hero-sub">کالکشن جدید ۲۰۲۵</span>
+<h1>اکسسوری لوکس، استایل خاص</h1>
+<p>جدیدترین گردنبندها، دستبندها، ساعت‌ها و عینک‌های ترند با کیفیت بالا</p>
+<a href="#products" class="btn">مشاهده محصولات</a>
+</div>
+</section>
+
+<!-- بخش محصولات -->
+<section class="products-section" id="products">
+<div class="container">
+<h2 class="section-title">محصولات ویژه</h2>
+
+<div class="filters">
+<input type="text" id="searchInput" placeholder="جستجوی محصول...">
+<div class="categories" id="categories">
+<button class="cat-btn active" data-cat="all">همه</button>
+<button class="cat-btn" data-cat="necklace">گردنبند</button>
+<button class="cat-btn" data-cat="bracelet">دستبند</button>
+<button class="cat-btn" data-cat="watch">ساعت</button>
+<button class="cat-btn" data-cat="glasses">عینک</button>
+</div>
+</div>
+
+<div class="product-grid" id="productGrid"></div>
+<p class="empty-msg" id="emptyMsg" style="display:none;">محصولی یافت نشد.</p>
+</div>
+</section>
+
+<!-- بخش درباره ما -->
+<section class="about-section" id="about">
+<div class="container">
+<h2 class="section-title">درباره لوکس اکسسوری</h2>
+<p>ما با هدف ارائه بهترین اکسسوری‌های روز دنیا با کیفیت تضمینی و قیمت مناسب فعالیت می‌کنیم. رضایت مشتری اولویت اول ماست.</p>
+</div>
+</section>
+
+<!-- فوتر / تماس -->
+<footer class="footer" id="contact">
+<div class="container footer-grid">
+<div>
+<h4>لوکس اکسسوری</h4>
+<p>فروشگاه اینترنتی اکسسوری و زیورآلات لوکس</p>
+</div>
+<div>
+<h4>ارتباط با ما</h4>
+<p>اینستاگرام: @lux.accessory</p>
+<p>تلفن: ۰۲۱-۱۲۳۴۵۶۷۸</p>
+</div>
+</div>
+<div class="copyright">
+<p>© ۲۰۲۵ لوکس اکسسوری | تمامی حقوق محفوظ است.</p>
+</div>
+</footer>
+
+<!-- سبد خرید کشویی -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+<div class="cart-header">
+<h3>سبد خرید شما</h3>
+<button id="closeCart">✕</button>
+</div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-footer">
+<div class="total">جمع کل: <span id="cartTotal">۰ تومان</span></div>
+<button class="btn checkout-btn" id="checkoutBtn">ثبت سفارش</button>
+</div>
+</aside>
+
+<!-- مودال جزئیات محصول -->
+<div class="modal" id="productModal">
+<div class="modal-content">
+<button class="modal-close" id="modalClose">✕</button>
+<img id="modalImg" src="" alt="">
+<h3 id="modalTitle"></h3>
+<p id="modalPrice"></p>
+<p id="modalDesc"></p>
+<button class="btn" id="modalAddBtn">افزودن به سبد</button>
+</div>
+</div>
+
+<!-- پیام شناور -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
